@@ -143,6 +143,24 @@
       "AP $4P",
       "TEMP $3T"
     ]
+  },
+  {
+    "title": "Default",
+    "author": "ITR DELTA",
+    "colour": 0,
+    "aligns": [1, 1, 0, 0, 2, 0, 0, 1, 2],
+    "discussion": "",
+    "customs": [
+      "($W)$|$M-$D",
+      "CAL $04C (GAUGE, 4, $C, 0, 4000)",
+      "GMT$02g (BIG, $02h:$02m)",
+      "   $a",
+      "(GAUGE, 12, $s, 0, 60)",
+      "HR  $03H:AP $04P",
+      "(GRAPH, 7, $H):(GRAPH, 7, $P)",
+      "STP $04S (GAUGE, 4, $S, 0, 8000)",
+      "*(GAUGE, 10, $A, 0, 100)"
+    ]
   }
  ]
 }
