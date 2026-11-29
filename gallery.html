@@ -231,6 +231,7 @@ function tokText(tok, t) {
   const k = tok[0];
   if (k === 1 || k === 2) {
     const w = tok[3];
+    if (t.aod && ((k === 1 && "szu".includes(tok[1])) || (k === 2 && tok[4]))) return " ".repeat(w > 0 ? w : 2);   // like the watch in sleep / AOD: no seconds
     if (k === 1 && tok[1] === "a") return (t.is24 ? "  " : (t.hour24 >= 12 ? "PM" : "AM")).padStart(w, " ");
     if (k === 1 && tok[1] === "W") return WD_NAMES[t.wd].padStart(w, " ");
     const v = k === 1 ? codeNum(tok[1], t) : (tok[1] === null ? null : evalRpn(tok[1], c => codeNum(c, t)));
