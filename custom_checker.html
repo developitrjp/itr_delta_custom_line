@@ -29,6 +29,8 @@
   .row .top input[type=text] { flex: 1 1 auto; min-width: 0; font: 14px/1.3 ui-monospace, Consolas, monospace; padding: 4px 6px; }
   .info { font-size: 12px; color: #8c8c94; margin: 2px 0 0 5.4em; min-height: 1.2em; }
   .warn { color: #ffb347; }
+  .ok { color: #6fd08c; }
+  #code_result { font-size: 13px; word-break: break-all; }
   .codebar input[type=text] { flex: 1 1 auto; min-width: 0; font: 14px/1.3 ui-monospace, Consolas, monospace; padding: 4px 6px; }
   .grp { margin: 0 0 12px; }
   .chk { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; }
@@ -100,6 +102,7 @@
         <label for="t_code">Design code</label>
         <input type="text" id="t_code" placeholder="Paste a design code here" spellcheck="false" autocomplete="off"><button id="b_load" title="Load the design code into the rows above">Load code</button>
       </div>
+      <div class="bar codebar"><label>Design code result</label><span id="code_result" class="ok" title="OK, or ERROR with the reason: the same texts as the watch shows in its Design code result field"></span></div>
     </fieldset>
     <p class="hint">Alignment: where the text sits when it is shorter than the row. Text longer than the row is cut on the right. This is a quick check, not the exact watch rendering (dot sizes and spacing differ a little, and the watch fills in sensor values every few minutes). The strings are saved in this page's address, so you can bookmark or share it. Design code: "Load code" (below Custom9) fills the rows from a code you paste into the Design code box. To use one on the watch, press "Copy design code", paste it into the last setting of the watch face in Garmin Connect (Design code), Save, and after the next sync the nine rows, the alignments and the colour are filled in on the watch and in the settings (the field is emptied afterwards; an "ERROR ..." text means the code was not accepted). AOD preview: the rows that show a time code ($h $k $m $a) are drawn as grey outlines, a BIG time also draws the row below it, the GMT codes ($g $n $z) do not count; seconds are shown as 0 because the always-on display updates once a minute.</p>
   </div>
@@ -455,25 +458,42 @@ function designCode(customs, aligns, colour) {
   return s;
 }
 // the same checks as ItrDeltaCfg.decodeDesign on the watch: -> { error } or { customs[9] (null = not in the code), aligns (null) , colour (null) }
+// Mirrors ItrDeltaCfg.decodeDesign (ItrDeltaSettings.mc) including its error texts: kind first, then details.
+// Like the watch (dev build) it finds "ITRD1:" anywhere in the pasted text, so an old "ERROR ..." in front of it does no harm.
 function parseDesignCode(code) {
-  const ch = Array.from(code.replace(/^[ \n\r\t]+/, "")), b = ch.length;
-  if (b < 6 || ch.slice(0, 6).join("") !== "ITRD1:") return { error: "this is not a design code (it must start with ITRD1:)" };
-  const out = { customs: new Array(9).fill(null), aligns: null, colour: null };
+  let ch = Array.from(code.replace(/^[ \n\r\t]+/, ""));
+  const cut = t => Array.from(t).slice(0, 8).join("");
+  const p0 = code.indexOf("ITRD1:");
+  if (p0 >= 0) ch = Array.from(code.slice(p0));
+  const b = ch.length;
+  if (b < 6 || ch.slice(0, 6).join("") !== "ITRD1:") return { error: "header (got " + cut(ch.slice(0, 6).join("")) + ")" };
+  const out = { customs: new Array(9).fill(null), aligns: null, colour: null, gmt: null };
   let i = 6;
   while (i < b) {
+    const rs = i;
     const tag = ch[i++];
     if (" \n\r\t".includes(tag)) continue;
     let len = 0, nd = 0;
-    while (i < b && ch[i] >= "0" && ch[i] <= "9") { len = len * 10 + (+ch[i]); i++; nd++; if (len > 999) return { error: "bad length" }; }
-    if (nd === 0 || i >= b || ch[i] !== ":") return { error: "the code is damaged (format)" };
+    while (i < b && ch[i] >= "0" && ch[i] <= "9") { len = len * 10 + (+ch[i]); i++; nd++; if (len > 999) return { error: "length @" + rs + " tag " + tag }; }
+    if (nd === 0 || i >= b || ch[i] !== ":") return { error: "format @" + rs + " tag " + tag };
     i++;
-    if (i + len > b) return { error: "the code is cut short: copy the whole code" };
+    if (i + len > b) return { error: "short @" + rs + " tag " + tag + " need " + len + " have " + (b - i) };
     const v = ch.slice(i, i + len).join(""); i += len;
     if (tag >= "1" && tag <= "9") out.customs[+tag - 1] = Array.from(v).slice(0, CUSTOM_MAX).join("");
-    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "bad colour" }; out.colour = v; }
-    else if (tag === "L") { if (!/^[0-2]{9}$/.test(v)) return { error: "bad alignment list" }; out.aligns = Array.from(v, Number); }
+    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
+    else if (tag === "L") {
+      if (len !== 9) return { error: "align (need 9 digits, got " + len + ")" };
+      for (let k = 0; k < 9; k++) if (!/^[0-2]$/.test(v[k])) return { error: "align (digit " + (k + 1) + " is " + v[k] + ")" };
+      out.aligns = Array.from(v, Number);
+    }
+    else if (tag === "Z") { const z = /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : NaN; if (isNaN(z) || z < -720 || z > 840) return { error: "gmt (got " + cut(v) + ")" }; out.gmt = z; }
   }
   return out;
+}
+function showResult(ok, text) {
+  const el = document.getElementById("code_result");
+  el.className = ok ? "ok" : "warn";
+  el.textContent = text;
 }
 function copyText(txt, done) {
   const fb = () => { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } document.body.removeChild(t); done(ok); };
@@ -624,13 +644,15 @@ document.getElementById("b_code").onclick = () => {
 };
 document.getElementById("b_load").onclick = () => {
   const b = document.getElementById("b_load"), t = document.getElementById("t_code");
-  const r = parseDesignCode(t.value);
   const msg = s => { b.textContent = s; setTimeout(() => { b.textContent = "Load code"; }, 2500); };
-  if (r.error) { msg(r.error); return; }
+  if (t.value.trim() === "") { document.getElementById("code_result").textContent = ""; return; }
+  const r = parseDesignCode(t.value);
+  if (r.error) { showResult(false, "ERROR " + r.error); msg("Not loaded"); return; }
   r.customs.forEach((c, k) => { if (c !== null) inputs[k].value = c; });
   if (r.aligns) r.aligns.forEach((a, k) => { aligns[k].value = a; });
   if (r.colour !== null) val("colour").value = r.colour;
-  t.value = ""; update(); msg("Loaded!");
+  if (r.gmt !== null) val("s_gmt").value = String(r.gmt / 60);
+  t.value = ""; update(); showResult(true, "OK"); msg("Loaded!");
 };
 document.getElementById("t_code").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("b_load").click(); });
 document.getElementById("b_png").onclick = () => {

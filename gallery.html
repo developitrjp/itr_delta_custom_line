@@ -381,25 +381,42 @@ function designCode(customs, aligns, colour) {
   return s;
 }
 // the same checks as ItrDeltaCfg.decodeDesign on the watch: -> { error } or { customs[9] (null = not in the code), aligns (null) , colour (null) }
+// Mirrors ItrDeltaCfg.decodeDesign (ItrDeltaSettings.mc) including its error texts: kind first, then details.
+// Like the watch (dev build) it finds "ITRD1:" anywhere in the pasted text, so an old "ERROR ..." in front of it does no harm.
 function parseDesignCode(code) {
-  const ch = Array.from(code.replace(/^[ \n\r\t]+/, "")), b = ch.length;
-  if (b < 6 || ch.slice(0, 6).join("") !== "ITRD1:") return { error: "this is not a design code (it must start with ITRD1:)" };
-  const out = { customs: new Array(9).fill(null), aligns: null, colour: null };
+  let ch = Array.from(code.replace(/^[ \n\r\t]+/, ""));
+  const cut = t => Array.from(t).slice(0, 8).join("");
+  const p0 = code.indexOf("ITRD1:");
+  if (p0 >= 0) ch = Array.from(code.slice(p0));
+  const b = ch.length;
+  if (b < 6 || ch.slice(0, 6).join("") !== "ITRD1:") return { error: "header (got " + cut(ch.slice(0, 6).join("")) + ")" };
+  const out = { customs: new Array(9).fill(null), aligns: null, colour: null, gmt: null };
   let i = 6;
   while (i < b) {
+    const rs = i;
     const tag = ch[i++];
     if (" \n\r\t".includes(tag)) continue;
     let len = 0, nd = 0;
-    while (i < b && ch[i] >= "0" && ch[i] <= "9") { len = len * 10 + (+ch[i]); i++; nd++; if (len > 999) return { error: "bad length" }; }
-    if (nd === 0 || i >= b || ch[i] !== ":") return { error: "the code is damaged (format)" };
+    while (i < b && ch[i] >= "0" && ch[i] <= "9") { len = len * 10 + (+ch[i]); i++; nd++; if (len > 999) return { error: "length @" + rs + " tag " + tag }; }
+    if (nd === 0 || i >= b || ch[i] !== ":") return { error: "format @" + rs + " tag " + tag };
     i++;
-    if (i + len > b) return { error: "the code is cut short: copy the whole code" };
+    if (i + len > b) return { error: "short @" + rs + " tag " + tag + " need " + len + " have " + (b - i) };
     const v = ch.slice(i, i + len).join(""); i += len;
     if (tag >= "1" && tag <= "9") out.customs[+tag - 1] = Array.from(v).slice(0, CUSTOM_MAX).join("");
-    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "bad colour" }; out.colour = v; }
-    else if (tag === "L") { if (!/^[0-2]{9}$/.test(v)) return { error: "bad alignment list" }; out.aligns = Array.from(v, Number); }
+    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
+    else if (tag === "L") {
+      if (len !== 9) return { error: "align (need 9 digits, got " + len + ")" };
+      for (let k = 0; k < 9; k++) if (!/^[0-2]$/.test(v[k])) return { error: "align (digit " + (k + 1) + " is " + v[k] + ")" };
+      out.aligns = Array.from(v, Number);
+    }
+    else if (tag === "Z") { const z = /^[+-]?\d+$/.test(v) ? parseInt(v, 10) : NaN; if (isNaN(z) || z < -720 || z > 840) return { error: "gmt (got " + cut(v) + ")" }; out.gmt = z; }
   }
   return out;
+}
+function showResult(ok, text) {
+  const el = document.getElementById("code_result");
+  el.className = ok ? "ok" : "warn";
+  el.textContent = text;
 }
 function copyText(txt, done) {
   const fb = () => { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } document.body.removeChild(t); done(ok); };
