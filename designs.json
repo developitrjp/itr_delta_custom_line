@@ -145,6 +145,24 @@
     ]
   },
   {
+    "title": "So Simple",
+    "author": "ITR DELTA",
+    "colour": 0,
+    "aligns": [0, 2, 2, 0, 2, 2, 1, 1, 2],
+    "discussion": "",
+    "customs": [
+      "(WIDE, $Y)",
+      "(WIDE, $M)-(WIDE,$D)",
+      "",
+      "$a (BIG, $02h:$02m)",
+      ":$s",
+      "",
+      "GMT (WIDE,$02g:$02n)",
+      "",
+      "*(GAUGE, 10, $A, 0, 100)"
+    ]
+  },
+  {
     "title": "Default",
     "author": "ITR DELTA",
     "colour": 0,
