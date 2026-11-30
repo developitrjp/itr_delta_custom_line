@@ -32,7 +32,9 @@ Share your design: everything you type is stored in the page address, so **Copy 
 
 **[Design gallery](https://developitrjp.github.io/itr_delta_custom_line/gallery.html)**: a page that shows a selection of designs (drawn in your browser from `designs.json`). "Open in checker" loads a design into the checker, and each row's **Copy** button copies its setting so you can paste it into Garmin Connect.
 
-**Design code**: **Copy design code** (checker and gallery) copies a whole design (nine rows, alignments, colour) as one code. Paste it into the last setting of the watch face, **Design code**, in Garmin Connect and save; after the next sync everything is filled in. The checker's **Load code** box reads a code back into the checker.
+**Design code**: **Copy design code** (checker and gallery) copies a whole design (nine rows, alignments, colour) as one code. Paste it into the setting **Design code** of the watch face in Garmin Connect and save; after the next sync everything is filled in and **Design code result** says OK (or ERROR with the reason). The checker's **Load code** box reads a code back into the checker.
+
+**Presets and My Settings**: the watch face settings also have **Design preset** (ready-made designs chosen from the gallery; the list may change), **Save My Settings** and **Restore My Settings** (keep your own design while you try presets). See the manual, "Design presets and My Settings".
 
 This repository holds the manual only; the watch face source code is not published.
 

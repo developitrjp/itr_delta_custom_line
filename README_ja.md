@@ -32,7 +32,9 @@
 
 **[デザインギャラリー](https://developitrjp.github.io/itr_delta_custom_line/gallery.html)**: デザインの一覧ページです（`designs.json` から、ブラウザ上で描画します）。「Open in checker」でそのデザインをチェッカーに読み込めます。各行の **Copy** ボタンは、その行の設定をコピーするので、Garmin Connect にそのまま貼り付けられます。
 
-**デザインコード**: **Copy design code**（チェッカーとギャラリー）は、デザイン全体（9 行の内容、揃え、色）を 1 つのコードとしてコピーします。Garmin Connect の文字盤の最後の設定 **Design code** に貼り付けて保存すると、次の同期のあと、すべてが設定されます。チェッカーの **Load code** 欄は、コードをチェッカーに読み込みます。
+**デザインコード**: **Copy design code**（チェッカーとギャラリー）は、デザイン全体（9 行の内容、揃え、色）を 1 つのコードとしてコピーします。Garmin Connect の文字盤の設定 **Design code** に貼り付けて保存すると、次の同期のあと、すべてが設定され、**Design code result** に OK（または理由つきの ERROR）と出ます。チェッカーの **Load code** 欄は、コードをチェッカーに読み込みます。
+
+**プリセットと My Settings**: 文字盤の設定には、**Design preset**（ギャラリーから選んだ用意済みデザイン。一覧は変わることがあります）、**Save My Settings**、**Restore My Settings**（プリセットを試す間、自分のデザインを保存しておく）もあります。マニュアルの「デザインプリセットと My Settings」を参照してください。
 
 このリポジトリにあるのはマニュアルだけで、文字盤のソースコードは公開していません。
 

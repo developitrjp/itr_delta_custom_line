@@ -144,12 +144,24 @@ One normal character is 5x7 dots in one cell. `(WIDE, text)` stretches every cha
 The [Custom row checker](https://developitrjp.github.io/itr_delta_custom_line/custom_checker.html) and the [gallery](https://developitrjp.github.io/itr_delta_custom_line/gallery.html) have a **Copy design code** button. The code holds the nine Custom strings, the nine alignments and the colour (it starts with `ITRD1:`).
 
 1. Press **Copy design code** for your design in the checker, or for a design in the gallery.
-2. In Garmin Connect open the watch face settings and paste the code into the last setting, **Design code**. Save.
-3. After the next sync of the watch, Custom1..Custom9, Align1..Align9 and the colour are set from the code, on the watch and in the settings, and the Design code field is empty again. If it says `ERROR ...` instead, the code was not accepted (copy it again whole: it must not be cut or changed).
+2. In Garmin Connect open the watch face settings and paste the code into the setting **Design code** (below the nine rows). Save.
+3. After the next sync of the watch, Custom1..Custom9, Align1..Align9 and the colour are set from the code, on the watch and in the settings, and the Design code field is empty again. The setting below it, **Design code result**, says `OK`. If it says `ERROR ...` instead, the code was not accepted: the text after ERROR tells why (for example `short @120 tag 3 ...` = the code was cut off; `header (got ...)` = it does not start with `ITRD1:`). Copy the code again, whole, without changing it.
 
-The checker also reads codes: paste a code into the **Design code** box below Custom9 and press **Load code**, and the rows, alignments and colour of the checker are set from it (a code you copied from the gallery, or from a Discussions post).
+The watch reads the code when ITR DELTA is the watch face that is shown; with another watch face on the wrist the code waits in the field until you switch back. The code is found even if other text (an old `ERROR ...`) is in the field in front of it. After the sync the settings screen may still show the old values until you close and reopen Garmin Connect.
+
+The checker also reads codes: paste a code into the **Design code** box below Custom9 and press **Load code**, and the rows, alignments and colour of the checker are set from it (a code you copied from the gallery, or from a Discussions post). The checker shows the same OK / ERROR text as the watch in **Design code result**.
 
 Do not save other changes in Garmin Connect before the sync has finished, or the old values may be sent back. Design codes are made by the checker (the lengths inside must be exact), so an AI assistant should not write them by hand: give the strings to the user as usual.
+
+## Design presets and My Settings
+
+Three settings sit right below **Font** in the watch face settings:
+
+- **Design preset**: pick a ready-made design from the list (designs chosen from the gallery: Default, So Simple, BarTime and more; the list can differ from the gallery and may change in future versions), Save, and after the next sync the nine rows, the alignments and the colour are replaced by it. The GMT offset is not changed. A preset is applied once, so changes you make to the rows afterwards are kept. To apply the same preset again, choose **(none)** first, Save, wait for the sync, then choose it again.
+- **Save My Settings**: switch it on and Save. After the sync the watch stores your current nine rows, alignments and colour inside the watch and switches the setting off again (the result says `OK saved`). Do this BEFORE you try presets.
+- **Restore My Settings**: switch it on and Save. After the sync the watch writes the stored design back (`OK restored`). If nothing was stored, the result says `ERROR no saved settings`.
+
+Notes: only one set is stored; saving again replaces it. It is kept in the watch (not in the settings), so it is lost if the watch face is deleted and installed again; to keep a design for good, copy its rows or use the checker. Changes made after a preset was applied are not part of the stored set. The answer of the watch (`OK preset 3`, `OK saved`, `OK restored`, `ERROR ...`) appears in **Design code result**. If several of the three are used in one Save, the order is: save, preset, restore. Wait for the sync before you switch the same setting again.
 
 ## Characters that can be shown
 
