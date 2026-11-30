@@ -26,7 +26,8 @@
     "AP(GRAPH, 5, $P) O2(GRAPH, 5, $O)",
     "STEP (GAUGE, 8, $S, 0, 10000)",
     "HR $03H__$03R"
-   ]
+   ],
+   "preset": 1
   },
   {
    "title": "Message",
@@ -54,7 +55,8 @@
     "IS POSSIBLE",
     "",
     ""
-   ]
+   ],
+   "preset": 2
   },
   {
    "title": "World time",
@@ -82,7 +84,8 @@
     "TOKYO",
     "$Y-$02M-$02D",
     "$a"
-   ]
+   ],
+   "preset": 3
   },
   {
    "title": "Gauges and graphs",
@@ -110,7 +113,8 @@
     "BB(GRAPH, 13, $B)",
     "HR $H$|RHR $R",
     "CAL $C"
-   ]
+   ],
+   "preset": 4
   },
   {
    "title": "Sizes and alignment",
@@ -138,7 +142,8 @@
     "RIGHT",
     "$|:$02s",
     ""
-   ]
+   ],
+   "preset": 0
   },
   {
    "title": "Example #01",
@@ -166,7 +171,8 @@
     "  (GRAPH, 5, $H)$|  (GRAPH, 5, $O)",
     "STEP $04S(GAUGE, 4, $S, 0, 10000)",
     "BAT(GAUGE, 8, $A)"
-   ]
+   ],
+   "preset": 6
   },
   {
    "title": "Example #02",
@@ -194,7 +200,8 @@
     "BATT:(GAUGE, 5, $A) $03A%",
     "-------------",
     "T$3T:AP$4P"
-   ]
+   ],
+   "preset": 7
   },
   {
    "title": "BarTime",
@@ -222,7 +229,8 @@
     " HR$3H$|RHR$3R ",
     "AP $4P",
     "TEMP $3T"
-   ]
+   ],
+   "preset": 8
   },
   {
    "title": "So Simple",
@@ -250,7 +258,8 @@
     "GMT (WIDE,$02g:$02n)",
     "",
     "*(GAUGE, 10, $A, 0, 100)"
-   ]
+   ],
+   "preset": 9
   },
   {
    "title": "Example #03",
@@ -278,7 +287,8 @@
     "(GAUGE,1,$B,0,10)TA$3T$|TB$3I(GAUGE,1,$B,51,60)",
     "HR$3H$|RHR$3R",
     "BATTERY$3A%"
-   ]
+   ],
+   "preset": 11
   },
   {
    "title": "Default",
@@ -306,7 +316,8 @@
     "(GRAPH, 7, $H):(GRAPH, 7, $P)",
     "STP $04S (GAUGE, 4, $S, 0, 8000)",
     "*(GAUGE, 10, $A, 0, 100)"
-   ]
+   ],
+   "preset": 10
   }
  ]
 }
