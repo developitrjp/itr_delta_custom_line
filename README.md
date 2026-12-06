@@ -8,7 +8,7 @@
 
 - Get it on Garmin Connect IQ: [ITR DELTA](https://apps.garmin.com/apps/4bc2191c-0fc0-4380-b7a0-36d3c6907dc3)
 - Design gallery: **[gallery](https://developitrjp.github.io/itr_delta_custom_line/gallery.html)** - designs made with the checker below; open one in the checker and make it your own
-- How to write the Custom rows: **[CUSTOM_STRING.md](CUSTOM_STRING.md)** (codes, gauges, graphs, WIDE / BIG, alignment, examples and the default settings); Japanese: **[CUSTOM_STRING_ja.md](CUSTOM_STRING_ja.md)** (日本語版)
+- How to write the Custom rows: **[CUSTOM_STRING.md](CUSTOM_STRING.md)** (codes, gauges, graphs, WIDE / BIG / TALL, IF / SPACE / BLINK, alignment, examples and the default settings); Japanese: **[CUSTOM_STRING_ja.md](CUSTOM_STRING_ja.md)** (日本語版)
 
 ## Let an AI write your Custom settings
 
@@ -37,6 +37,10 @@ Share your design: everything you type is stored in the page address, so **Copy 
 **Presets and My Settings**: the watch face settings also have **Design preset** (ready-made designs chosen from the gallery; the list may change), **Save My Settings** and **Restore My Settings** (keep your own design while you try presets). See the manual, "Design presets and My Settings".
 
 This repository holds the manual only; the watch face source code is not published.
+
+## Fonts
+
+The watch face has three dot fonts, chosen with **Font** in the watch face settings in Garmin Connect (or in the watch's own Customize menu): **DELTA FONT** (the default, a hand-made 5x7 font), **Classic** (the original look) and **5x7 MT Pixel**. 5x7 MT Pixel is a font by MetalTxus, used with his permission - thank you!
 
 ## Support
 

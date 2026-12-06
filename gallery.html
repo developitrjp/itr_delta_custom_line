@@ -36,6 +36,7 @@
 const DOT_CHARS = "0123456789ABCDEFGHILMNOPRSTUW:-JKQVXYZ%./+°(),!?='*#<>abcdef_p ";
 const DOT_FONT = [[14, 17, 17, 17, 17, 17, 14], [4, 12, 4, 4, 4, 4, 4], [14, 17, 1, 14, 16, 16, 31], [14, 17, 1, 14, 1, 17, 14], [2, 6, 10, 18, 31, 2, 2], [31, 16, 16, 30, 1, 17, 14], [14, 17, 16, 30, 17, 17, 14], [31, 1, 2, 2, 4, 4, 4], [14, 17, 17, 14, 17, 17, 14], [14, 17, 17, 15, 1, 17, 14], [14, 17, 17, 31, 17, 17, 17], [30, 17, 17, 30, 17, 17, 30], [14, 17, 16, 16, 16, 17, 14], [30, 17, 17, 17, 17, 17, 30], [31, 16, 16, 30, 16, 16, 31], [31, 16, 16, 30, 16, 16, 16], [14, 17, 16, 23, 17, 17, 15], [17, 17, 17, 31, 17, 17, 17], [4, 4, 4, 4, 4, 4, 4], [16, 16, 16, 16, 16, 16, 31], [17, 27, 21, 17, 17, 17, 17], [17, 25, 25, 21, 19, 19, 17], [14, 17, 17, 17, 17, 17, 14], [30, 17, 17, 30, 16, 16, 16], [30, 17, 17, 30, 20, 18, 17], [14, 17, 16, 14, 1, 17, 14], [31, 4, 4, 4, 4, 4, 4], [17, 17, 17, 17, 17, 17, 14], [17, 17, 17, 21, 21, 21, 10], [0, 4, 4, 0, 4, 4, 0], [0, 0, 0, 14, 0, 0, 0], [7, 2, 2, 2, 2, 18, 12], [17, 18, 20, 24, 20, 18, 17], [14, 17, 17, 17, 21, 18, 13], [17, 17, 17, 17, 17, 10, 4], [17, 17, 10, 4, 10, 17, 17], [17, 17, 10, 4, 4, 4, 4], [31, 1, 2, 4, 8, 16, 31], [24, 25, 2, 4, 8, 19, 3], [0, 0, 0, 0, 0, 12, 12], [0, 1, 2, 4, 8, 16, 0], [0, 4, 4, 31, 4, 4, 0], [12, 18, 18, 12, 0, 0, 0], [2, 4, 8, 8, 8, 4, 2], [8, 4, 2, 2, 2, 4, 8], [0, 0, 0, 0, 12, 4, 8], [4, 4, 4, 4, 4, 0, 4], [14, 17, 1, 2, 4, 0, 4], [0, 0, 31, 0, 31, 0, 0], [12, 4, 8, 0, 0, 0, 0], [0, 4, 21, 14, 21, 4, 0], [10, 10, 31, 10, 31, 10, 10], [2, 4, 8, 16, 8, 4, 2], [8, 4, 2, 1, 2, 4, 8], [31, 17, 0, 0, 0, 17, 31], [31, 17, 16, 16, 16, 17, 31], [31, 17, 24, 24, 24, 17, 31], [31, 17, 28, 28, 28, 17, 31], [31, 17, 30, 30, 30, 17, 31], [31, 17, 31, 31, 31, 17, 31], [0, 0, 0, 0, 0, 0, 31], [0, 30, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
 const DOT_FONT2 = [[15, 17, 17, 17, 17, 17, 30], [12, 4, 4, 4, 4, 4, 4], [15, 1, 1, 31, 16, 16, 30], [15, 1, 1, 15, 1, 1, 30], [1, 17, 17, 31, 1, 1, 1], [15, 16, 16, 31, 1, 1, 30], [15, 16, 16, 31, 17, 17, 30], [15, 1, 1, 2, 2, 2, 2], [15, 17, 17, 31, 17, 17, 30], [15, 17, 17, 31, 1, 1, 30], [15, 17, 17, 31, 17, 17, 16], [14, 17, 17, 30, 17, 17, 30], [15, 16, 16, 16, 16, 16, 30], [28, 18, 17, 17, 17, 17, 30], [15, 16, 16, 31, 16, 16, 30], [15, 16, 16, 30, 16, 16, 16], [15, 16, 16, 23, 17, 17, 30], [1, 17, 17, 31, 17, 17, 16], [4, 4, 4, 4, 4, 4, 4], [0, 16, 16, 16, 16, 16, 30], [1, 17, 27, 21, 17, 17, 16], [1, 17, 25, 21, 19, 17, 16], [14, 17, 17, 17, 17, 17, 14], [14, 17, 17, 30, 16, 16, 16], [14, 17, 17, 30, 18, 17, 16], [15, 16, 16, 14, 1, 1, 30], [15, 4, 4, 4, 4, 4, 4], [1, 17, 17, 17, 17, 17, 30], [1, 17, 17, 21, 21, 21, 26], [0, 12, 0, 0, 0, 12, 0], [0, 0, 0, 14, 0, 0, 0], [1, 1, 1, 1, 1, 17, 14], [1, 18, 20, 24, 20, 18, 18], [12, 18, 17, 17, 21, 18, 28], [1, 17, 17, 17, 9, 5, 2], [1, 17, 10, 4, 10, 17, 16], [1, 17, 10, 4, 4, 4, 4], [15, 1, 2, 4, 8, 16, 30], [24, 25, 2, 4, 8, 19, 3], [0, 0, 0, 0, 0, 12, 12], [0, 1, 2, 4, 8, 16, 0], [0, 4, 4, 31, 4, 4, 0], [12, 18, 18, 12, 0, 0, 0], [4, 8, 8, 8, 8, 8, 4], [4, 2, 2, 2, 2, 2, 4], [0, 0, 0, 0, 12, 4, 8], [4, 4, 4, 4, 4, 0, 4], [14, 17, 1, 2, 4, 0, 4], [0, 0, 31, 0, 31, 0, 0], [12, 4, 8, 0, 0, 0, 0], [14, 27, 17, 17, 17, 17, 31], [0, 10, 31, 31, 14, 4, 0], [2, 4, 8, 16, 8, 4, 2], [8, 4, 2, 1, 2, 4, 8], [31, 0, 17, 0, 17, 0, 31], [31, 16, 17, 16, 17, 16, 31], [31, 24, 25, 24, 25, 24, 31], [31, 28, 29, 28, 29, 28, 31], [31, 30, 31, 30, 31, 30, 31], [31, 31, 31, 31, 31, 31, 31], [0, 0, 0, 0, 0, 0, 31], [0, 14, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
+const DOT_FONT3 = [[31, 17, 17, 17, 17, 17, 31], [3, 1, 1, 1, 1, 1, 1], [31, 1, 1, 31, 16, 16, 31], [31, 1, 1, 31, 1, 1, 31], [17, 17, 17, 31, 1, 1, 1], [31, 16, 16, 31, 1, 1, 31], [31, 16, 16, 31, 17, 17, 31], [31, 1, 1, 1, 1, 1, 1], [31, 17, 17, 31, 17, 17, 31], [31, 17, 17, 31, 1, 1, 31], [31, 17, 17, 31, 17, 17, 17], [30, 17, 17, 30, 17, 17, 30], [31, 16, 16, 16, 16, 16, 31], [30, 17, 17, 17, 17, 17, 30], [31, 16, 16, 30, 16, 16, 31], [31, 16, 16, 30, 16, 16, 16], [31, 16, 16, 19, 17, 17, 31], [17, 17, 17, 31, 17, 17, 17], [28, 8, 8, 8, 8, 8, 28], [16, 16, 16, 16, 16, 16, 31], [17, 27, 21, 17, 17, 17, 17], [17, 25, 21, 19, 17, 17, 17], [31, 17, 17, 17, 17, 17, 31], [31, 17, 17, 31, 16, 16, 16], [30, 17, 17, 30, 17, 17, 17], [31, 16, 16, 31, 1, 1, 31], [31, 4, 4, 4, 4, 4, 4], [17, 17, 17, 17, 17, 17, 31], [17, 17, 17, 17, 17, 21, 27], [0, 0, 16, 0, 16, 0, 0], [0, 0, 0, 28, 0, 0, 0], [1, 1, 1, 1, 1, 1, 31], [17, 17, 18, 28, 18, 17, 17], [31, 17, 17, 17, 19, 17, 31], [17, 17, 17, 17, 17, 10, 4], [17, 17, 10, 4, 10, 17, 17], [17, 17, 10, 4, 4, 4, 4], [31, 1, 2, 4, 8, 16, 31], [25, 25, 2, 4, 8, 19, 19], [0, 0, 0, 0, 0, 0, 16], [0, 1, 2, 4, 8, 16, 0], [0, 0, 8, 28, 8, 0, 0], [12, 18, 18, 12, 0, 0, 0], [8, 16, 16, 16, 16, 16, 8], [16, 8, 8, 8, 8, 8, 16], [0, 0, 0, 0, 0, 16, 16], [16, 16, 16, 16, 16, 0, 16], [31, 17, 1, 7, 4, 0, 4], [0, 0, 28, 0, 28, 0, 0], [16, 16, 0, 0, 0, 0, 0], [0, 0, 20, 8, 20, 0, 0], [9, 9, 31, 9, 31, 9, 9], [0, 4, 8, 16, 8, 4, 0], [0, 16, 8, 4, 8, 16, 0], [31, 0, 0, 0, 0, 0, 31], [31, 16, 16, 16, 16, 16, 31], [31, 24, 24, 24, 24, 24, 31], [31, 28, 28, 28, 28, 28, 31], [31, 30, 30, 30, 30, 30, 31], [31, 31, 31, 31, 31, 31, 31], [0, 0, 0, 0, 0, 0, 31], [0, 30, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
 const ROWS = [9, 11, 13, 15, 15, 15, 15, 15, 13, 11, 9];
 const NROWS = ROWS.length;
 const CUSTOM_MAX = 64;
@@ -47,7 +48,7 @@ const GRAPH_SRC = { 18: "hrg", 19: "prg", 21: "sg", 24: "bbg", 25: "tg" };
 const GAUGE_RANGE = { O: [80, 100], T: [-10, 40], I: [-10, 40], P: [950, 1050], H: [40, 180] };
 const CUSTOM_VALS = { H: "hr", R: "rhr", S: "steps", C: "cal", B: "bbat", T: "temp", I: "stemp", P: "pres", O: "spo2", A: "bat" };
 const WD_NAMES = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
-const DEFAULTS = ["($W)$|$M-$D", "CAL $04C (GAUGE, 4, $C, 0, 4000)", "GMT$02g (BIG, $02h:$02m)", "   $a", "(GAUGE, 12, $s, 0, 60)", "HR  $03H:AP $04P", "(GRAPH, 7, $H):(GRAPH, 7, $P)", "STP $04S (GAUGE, 4, $S, 0, 8000)", "*(GAUGE, 10, $A, 0, 100)"];
+const DEFAULTS = ["($W)$|$M-$D", "CAL $04C (GAUGE, 4, $C, 0, 4000)", "GMT$02g (BIG, $02h(BLINK,:)$02m)", "   $a", "(GAUGE, 12, $s, 0, 60)", "HR  $03H:AP $04P", "(GRAPH, 7, $H):(GRAPH, 7, $P)", "STP $04S (GAUGE, 4, $S, 0, 8000)", "*(GAUGE, 10, $A, 0, 100)"];
 const DEFAULT_ALIGN = [1, 1, 0, 0, 2, 0, 0, 1, 2];
 // the default design up to V01P4 (11-26), kept as "Previous Default"
 const PREV_DEFAULTS = [" $W $02M-$02D ", "GMT $02g:$02n", "$a (BIG, $02h:$02m)", "$02s", "(GAUGE, 12, $s, 0, 60)",
@@ -70,6 +71,8 @@ function closeParen(ch, i, n) {
   }
   return n;
 }
+const FUNC_DEPTH = 2;   // 12-03: (IF / WIDE / ...) inside one more at most; deeper ones are text (as the watch: stack of fenix 6S)
+let funcDepth = 0;
 function parseCustom(s) {
   const ch = Array.from(s).slice(0, CUSTOM_MAX), n = ch.length, toks = [];
   let lit = "", i = 0;
@@ -89,7 +92,7 @@ function parseCustom(s) {
       const e = closeBrace(ch, i, n); tok = exprTok(ch, i + 1, e, false, 0); nxt = e + 1;
     } else if (c === "(") {
       const e = closeParen(ch, i, n);
-      if (e < n) tok = funcTok(ch, i + 1, e);
+      if (e < n && funcDepth < FUNC_DEPTH) { funcDepth++; try { tok = funcTok(ch, i + 1, e); } finally { funcDepth--; } }
       if (tok !== null) nxt = e + 1; else lit += "(";
     } else lit += c;
     if (tok !== null) { if (lit) { toks.push(lit.toUpperCase()); lit = ""; } toks.push(tok); }
@@ -102,7 +105,7 @@ function exprTok(ch, a, b, zero, w) {
   const rpn = compileExpr(ch, a, b);
   return [2, rpn, zero, w, rpn !== null && rpn.some(x => Array.isArray(x) && "szu".includes(x[1]))];
 }
-const PREC = { n: 3, "*": 2, "/": 2, "%": 2, "(": 0, "+": 1, "-": 1 };
+const PREC = { n: 7, "!": 7, "*": 6, "/": 6, "%": 6, "+": 5, "-": 5, "<": 4, ">": 4, L: 4, G: 4, E: 3, N: 3, "&": 2, "|": 1, "(": 0 };   // L <=, G >=, E ==, N !=, & &&, | ||, ! not
 function compileExpr(ch, a, b) {
   const out = [], ops = [];
   let prev = false, i = a;
@@ -126,16 +129,24 @@ function compileExpr(ch, a, b) {
       if (!ops.length) return null;
       ops.pop(); i++; continue;
     }
-    if (!"+-*/%".includes(c)) return null;
-    let op = c;
+    const nx = i + 1 < b ? ch[i + 1] : " ";
+    let op = null, w = 1;
+    if ("+-*/%".includes(c)) op = c;
+    else if (c === "<" || c === ">") { if (nx === "=") { op = c === "<" ? "L" : "G"; w = 2; } else op = c; }
+    else if (c === "=" && nx === "=") { op = "E"; w = 2; }
+    else if (c === "!") { if (nx === "=") { op = "N"; w = 2; } else op = "!"; }
+    else if (c === "&" && nx === "&") { op = "&"; w = 2; }
+    else if (c === "|" && nx === "|") { op = "|"; w = 2; }
+    if (op === null) return null;
     if (!prev) {
       if (c === "+") { i++; continue; }
-      if (c !== "-") return null;
-      op = "n";
+      if (c === "-") op = "n";
+      else if (op !== "!") return null;
     } else {
+      if (op === "!") return null;
       while (ops.length && PREC[ops[ops.length - 1]] >= PREC[op]) out.push(ops.pop());
     }
-    ops.push(op); prev = false; i++;
+    ops.push(op); prev = false; i += w;
   }
   if (!prev) return null;
   while (ops.length) { const o = ops.pop(); if (o === "(") return null; out.push(o); }
@@ -147,10 +158,19 @@ function evalRpn(rpn, val) {
     if (typeof t === "number") st.push(t);
     else if (Array.isArray(t)) { const v = val(t[1]); if (v === null || v === undefined) return null; st.push(v); }
     else if (t === "n") st[st.length - 1] = -st[st.length - 1];
+    else if (t === "!") st[st.length - 1] = st[st.length - 1] >= 1 ? 0 : 1;
     else {
       const b2 = st.pop(), a2 = st[st.length - 1];
       let v;
-      if (t === "+") v = a2 + b2;
+      if (t === "<") v = a2 < b2 ? 1 : 0;
+      else if (t === ">") v = a2 > b2 ? 1 : 0;
+      else if (t === "L") v = a2 <= b2 ? 1 : 0;
+      else if (t === "G") v = a2 >= b2 ? 1 : 0;
+      else if (t === "E") v = a2 === b2 ? 1 : 0;
+      else if (t === "N") v = a2 !== b2 ? 1 : 0;
+      else if (t === "&") v = a2 >= 1 && b2 >= 1 ? 1 : 0;
+      else if (t === "|") v = a2 >= 1 || b2 >= 1 ? 1 : 0;
+      else if (t === "+") v = a2 + b2;
       else if (t === "-") v = a2 - b2;
       else if (t === "*") v = a2 * b2;
       else {
@@ -169,20 +189,47 @@ function funcTok(ch, a, b) {
   const comma = raw.indexOf(",");
   if (comma >= 0) {
     const head = stripSp(raw.slice(0, comma)).toUpperCase();
-    if (head === "WIDE" || head === "BIG") {
-      const sub = parseCustom(stripSp(raw.slice(comma + 1))).filter(x => typeof x === "string" || x[0] === 1 || x[0] === 2);
-      return [6, head === "WIDE" ? 1 : 2, sub];
+    if (head === "BLINK") {                       // 12-04: (BLINK, text) -> [9, text tokens]; blank from 850 ms in every second (watch: high power)
+      return [9, parseCustom(stripSp(raw.slice(comma + 1))).filter(x => typeof x === "string" || x[0] === 1 || x[0] === 2 || x[0] >= 7)];
+    }
+    if (head === "WIDE" || head === "BIG" || head === "TALL") {
+      const sub = parseCustom(stripSp(raw.slice(comma + 1))).filter(x => typeof x === "string" || x[0] === 1 || x[0] === 2 || x[0] >= 7);
+      return [6, head === "WIDE" ? 1 : (head === "BIG" ? 2 : 3), sub];
     }
   }
   const f = [];
   let st = a, depth = 0, br = false;
   for (let i = a; i <= b; i++) {
-    if (i === b || (!br && depth === 0 && ch[i] === ",")) { f.push(stripSp(ch.slice(st, i).join(""))); st = i + 1; continue; }
+    if (i === b || (!br && depth === 0 && ch[i] === "," && !(i > a && ch[i - 1] === "$"))) { f.push(stripSp(ch.slice(st, i).join(""))); st = i + 1; continue; }
     const c = ch[i];
     if (c === "{") br = true;
     else if (c === "}") br = false;
     else if (!br && c === "(") depth++;
     else if (!br && c === ")") depth--;
+  }
+  if (f.length >= 3 && f[0].toUpperCase() === "IF") {      // (IF, cond, trueout [, falseout]) = [7, cond token, true tokens, false tokens | null]
+    const cs = parseCustom(f[1]);
+    if (cs.length !== 1 || !Array.isArray(cs[0]) || (cs[0][0] !== 1 && cs[0][0] !== 2)) return null;
+    const keep = src => src.filter(x => typeof x === "string" || x[0] === 1 || x[0] === 2 || x[0] >= 7);
+    let rest = null;
+    if (f.length >= 4) {                                     // the rest after the third comma, commas included
+      let q = a, d2 = 0, b2 = false, n = 0;
+      while (q < b && n < 3) {
+        const cq = ch[q];
+        if (cq === "{") b2 = true; else if (cq === "}") b2 = false;
+        else if (!b2 && cq === "(") d2++; else if (!b2 && cq === ")") d2--;
+        else if (!b2 && d2 === 0 && cq === "," && !(q > a && ch[q - 1] === "$")) n++;
+        q++;
+      }
+      rest = keep(parseCustom(stripSp(ch.slice(q, b).join(""))));
+    }
+    return [7, cs[0], keep(parseCustom(f[2])), rest];
+  }
+  if (f.length === 2 && f[0].toUpperCase() === "SPACE") {   // (SPACE, L) = [8, value token | null, constant]
+    const ls = parseCustom(f[1]);
+    if (ls.length !== 1) return null;
+    if (typeof ls[0] === "string") { const cn = numOf(ls[0]); return cn === null ? null : [8, null, cn]; }
+    return (ls[0][0] === 1 || ls[0][0] === 2) ? [8, ls[0], 0] : null;
   }
   if (f.length < 3) return null;
   const name = f[0].toUpperCase();
@@ -227,8 +274,23 @@ function fmtNum(v, w, zero) {
   if (zero) { s = s.padStart(v < 0 ? w - 1 : w, "0"); return (v < 0 ? "-" : "") + s; }
   return (v < 0 ? "-" + s : s).padStart(w, " ");
 }
+function toksText(toks, t) { return toks.map(x => typeof x === "string" ? x : tokText(x, t)).join(""); }
+let BLINK_OFF = false;                            // 12-04: the BLINK items are blank (Live clock: from 850 ms in every second)
 function tokText(tok, t) {
   const k = tok[0];
+  if (k === 9) { const bt = toksText(tok[1], t); return BLINK_OFF && !t.aod ? Array.from(bt).map(c => c === ":" ? "\x01" : " ").join("") : bt; }   // \x01 = blank as narrow as ":" in WIDE / BIG
+  if (k === 8) {                                 // SPACE: L blanks (0 .. 15); no value = 0
+    const vt = tok[1];
+    const sn = vt === null ? tok[2] : (vt[0] === 1 ? codeNum(vt[1], t) : (vt[1] === null ? null : evalRpn(vt[1], c => codeNum(c, t))));
+    return sn === null || sn === undefined || sn < 0 ? "" : " ".repeat(Math.min(sn, 15));
+  }
+  if (k === 7) {                                 // IF: true = value >= 1 (no value = false); no falseout = blanks as long as the trueout
+    const vt = tok[1];
+    const cv = vt[0] === 1 ? codeNum(vt[1], t) : (vt[1] === null ? null : evalRpn(vt[1], c => codeNum(c, t)));
+    const tt = toksText(tok[2], t);
+    if (cv !== null && cv !== undefined && cv >= 1) return tt;
+    return tok[3] === null ? " ".repeat(tt.length) : toksText(tok[3], t);
+  }
   if (k === 1 || k === 2) {
     const w = tok[3];
     if (t.aod && ((k === 1 && "szu".includes(tok[1])) || (k === 2 && tok[4]))) return " ".repeat(w > 0 ? w : 2);   // like the watch in sleep / AOD: no seconds
@@ -253,8 +315,8 @@ function tokText(tok, t) {
 
 // ---- cells (mirrors tools/delta2.py) --------------------------------------------------------------------------------
 // font: DELTA FONT (DOT_FONT2, the default) or Classic (DOT_FONT); the Font list in the page, or ?font=classic / ?font=delta in the address
-let ALT_FONT = !/[?&]font=(1|classic)/.test(location.search);
-function glyph(ch) { const F = ALT_FONT ? DOT_FONT2 : DOT_FONT, i = DOT_CHARS.indexOf(ch); return F[i >= 0 ? i : F.length - 1]; }
+let FONT_NO = /[?&]font=(1|classic)/.test(location.search) ? 1 : (/[?&]font=(3|mt)/.test(location.search) ? 3 : 2);   // 1 Classic, 2 DELTA FONT (default), 3 MT Pixel
+function glyph(ch) { const F = FONT_NO === 3 ? DOT_FONT3 : (FONT_NO === 2 ? DOT_FONT2 : DOT_FONT), i = DOT_CHARS.indexOf(ch); return F[i >= 0 ? i : F.length - 1]; }
 // dev: ?bigsmooth=1 in the page address adds one dot at diagonal joints of BIG characters (mirrors ItrDeltaView.bigBits)
 const SMOOTH_BIG = /[?&]bigsmooth=1/.test(location.search);
 function bigDots(ch) {
@@ -291,7 +353,8 @@ function segCells(text, mode) {
   for (const ch of text) {
     const vy = mode === 2 ? 1 : 0;
     if (mode === 0) out.push([ch, 0]);
-    else if (ch === ":") out.push([ch, vy]);
+    else if (mode === 3) out.push([ch, 1]);
+    else if (ch === ":" || ch === "\x01") out.push([ch, vy]);     // \x01: the blank of a blinking ":" (BLINK)
     else { out.push([ch, 3 + vy]); out.push([ch, 6 + vy]); }
   }
   return out;
@@ -302,7 +365,7 @@ function customCells(s, n, t, last) {
     if (Array.isArray(x) && x[0] === 5) parts.push(null);
     else if (Array.isArray(x) && x[0] === 6) {
       const txt = x[2].map(y => typeof y === "string" ? y : tokText(y, t)).join("");
-      parts.push(segCells(txt, (x[1] === 1 || last) ? 1 : 2));
+      parts.push(segCells(txt, last ? (x[1] === 3 ? 0 : 1) : x[1]));
     } else parts.push(segCells(typeof x === "string" ? x : tokText(x, t), 0));
   }
   const flex = parts.filter(p => p === null).length;
@@ -332,10 +395,13 @@ function hasTime(toks) {
     if (x[0] === 1 && CODES_TIME.includes(x[1])) return true;
     if (x[0] === 2 && x[1] && x[1].some(e => Array.isArray(e) && CODES_TIME.includes(e[1]))) return true;
     if (x[0] === 6 && hasTime(x[2])) return true;
+    if (x[0] === 8 && x[1] && hasTime([x[1]])) return true;
+    if (x[0] === 9 && hasTime(x[1])) return true;
+    if (x[0] === 7 && (hasTime([x[1]]) || hasTime(x[2]) || (x[3] && hasTime(x[3])))) return true;
   }
   return false;
 }
-function hasBigTime(toks) { return toks.some(x => Array.isArray(x) && x[0] === 6 && x[1] === 2 && hasTime(x[2])); }
+function hasBigTime(toks) { return toks.some(x => Array.isArray(x) && x[0] === 6 && x[1] >= 2 && hasTime(x[2])); }
 function faceBits(customs, aligns, t) {
   const bits = [], lower = [], info = [], mask = [];
   let prevT = false, prevBig = false;
@@ -385,11 +451,19 @@ function designCode(customs, aligns, colour) {
 // Mirrors ItrDeltaCfg.decodeDesign (ItrDeltaSettings.mc) including its error texts: kind first, then details.
 // Like the watch (dev build) it finds "ITRD1:" anywhere in the pasted text, so an old "ERROR ..." in front of it does no harm.
 function parseDesignCode(code) {
+  if (Array.from(code).length > 1200) return { error: "too long (" + Array.from(code).length + " chars, max 1200)" };   // 12-03: the watch refuses longer fields (memory)
   let ch = Array.from(code.replace(/^[ \n\r\t]+/, ""));
   const cut = t => Array.from(t).slice(0, 8).join("");
-  const p0 = code.indexOf("ITRD1:");
+  let p0 = code.indexOf("ITRD1:");
+  if (p0 < 0) { const m = /ITRD[2-9]:/.exec(code); if (m) p0 = m.index; }
   if (p0 >= 0) ch = Array.from(code.slice(p0));
   const b = ch.length;
+  if (b >= 6 && /^ITRD[2-9]:/.test(ch.slice(0, 6).join(""))) {   // the first record V<len>:<version> = the oldest watch face version that can use the code
+    const mv = /^[ \n\r\t]*V(\d{1,3}):/.exec(ch.slice(6).join(""));
+    let nv = "a newer version";
+    if (mv) { const vl = +mv[1], st = 6 + mv[0].length; if (vl > 0 && vl <= 12 && st + vl <= b) nv = ch.slice(st, st + vl).join("").toUpperCase(); }
+    return { error: "update the watch face (code is " + ch.slice(0, 5).join("") + ", needs " + nv + (nv === "a newer version" ? ")" : " or later)") };
+  }
   if (b < 6 || ch.slice(0, 6).join("") !== "ITRD1:") return { error: "header (got " + cut(ch.slice(0, 6).join("")) + ")" };
   const out = { customs: new Array(9).fill(null), aligns: null, colour: null, gmt: null };
   let i = 6;

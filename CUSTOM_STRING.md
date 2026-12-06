@@ -21,6 +21,9 @@ If you are an AI assistant asked to write a Custom setting from this manual, fol
    - For time zones use `$g` `$n` `$z` (the face's GMT offset) or `$k` (24 h hour) in expressions, never `$h`; day changes are not handled.
    - BIG uses the row below (its lower half replaces that row's cells), so keep the row below empty or outside the BIG's columns; in Custom9 (the last row) BIG acts as WIDE.
    - A value is `--` when no data is available (e.g. SpO2 not measured yet).
+   - TALL uses the row below like BIG (its lower half replaces that row's cells); in Custom9 it is drawn as normal text.
+   - The Version columns show which watch face version understands an item. Items marked `>= V01P7` (TALL, IF, SPACE, BLINK, comparison and logic operators) are shown as plain characters on older watch faces: use them only when the user's watch face (bottom row, e.g. `-V01P7-`) is new enough, and ask when unsure.
+   - BLINK only blinks while the screen is on in high power; it adds redraws, so use it for one or two items.
 5. You cannot see the watch. Do not claim it looks right: give the expected display and the character count so that the user can check it, and say if something depends on a setting (12 / 24 h watch setting, GMT offset, units).
 6. Start from the **Examples** and the **Default settings** below and adapt them.
 
@@ -42,18 +45,24 @@ In the tables below, a displayed text is shown for a sample moment; blanks matte
 
 **The escape character is `$`.** A literal `$` is `$$`, which the font cannot show (blank).
 
-| Write | Meaning |
-|---|---|
-| plain text | shown as is; lower case is shown as UPPER case |
-| `$X` | value of code X, as many digits as needed |
-| `$wX` | right aligned in w characters, blank padded (`$3B` -> ` 74`) |
-| `$0wX` | zero padded (`$03B` -> `074`) |
-| `${expr}` / `$0w{expr}` / `{expr}` | integer expression, formatted the same way |
-| `(GAUGE, L, $X [, lo, hi])` | bar gauge of L characters, lo..hi = empty..full |
-| `(GRAPH, L, $X [, hours])` | history graph of L characters (5 L columns) |
-| `(WIDE, text)` | text in double-width characters |
-| `(BIG, text)` | text in double-width AND double-height characters (2x2 cells), spanning this row and the row below |
-| `$c` (c not a code) | the character c itself |
+The **Version** column shows the first version of the watch face that understands the item (the version is shown in the bottom row of the watch face, e.g. `-V01P7-`). A watch face older than that shows the item as plain characters, so use only items your watch face supports.
+
+| Write | Meaning | Version |
+|---|---|---|
+| plain text | shown as is; lower case is shown as UPPER case | >= V01P0 |
+| `$X` | value of code X, as many digits as needed | >= V01P0 |
+| `$wX` | right aligned in w characters, blank padded (`$3B` -> ` 74`) | >= V01P0 |
+| `$0wX` | zero padded (`$03B` -> `074`) | >= V01P0 |
+| `${expr}` / `$0w{expr}` / `{expr}` | integer expression, formatted the same way | >= V01P0 |
+| `(GAUGE, L, $X [, lo, hi])` | bar gauge of L characters, lo..hi = empty..full | >= V01P0 |
+| `(GRAPH, L, $X [, hours])` | history graph of L characters (5 L columns). Order: length first, then the code | >= V01P0 |
+| `(WIDE, text)` | text in double-width characters | >= V01P0 |
+| `(BIG, text)` | text in double-width AND double-height characters (2x2 cells), spanning this row and the row below | >= V01P0 |
+| `(TALL, text)` | text in normal-width, double-height characters (1 cell wide, 2 rows high), spanning this row and the row below | >= V01P7 |
+| `(IF, cond, true text [, false text])` | shows the first text when the condition is true, otherwise the second | >= V01P7 |
+| `(SPACE, L)` | L blanks (L = a number, `$X` or `{expr}`, 0..15) | >= V01P7 |
+| `(BLINK, text)` | the text goes blank for the last part of every second and lights again at the next second (blinking colon) | >= V01P7 |
+| `$c` (c not a code) | the character c itself | >= V01P0 |
 
 The flexible blank is written with two characters: a dollar sign and a vertical bar, `$|` (shown in a list here because the vertical bar breaks Markdown tables). It takes all spare characters of the row (several share them, first ones get the remainder). Example: `NY$|$02{($k - 14) % 24}:$02m`.
 
@@ -62,33 +71,34 @@ Rules:
 - Negative numbers with zero padding: `$03{$T}` at -5 -> `-05`.
 - `$s`, `$z` and `$u` (seconds) are blank during MIP sleep (fenix etc. update once a minute).
 - At most 64 characters of the setting are read.
+- (WIDE / BIG / TALL / IF / SPACE / BLINK) can be placed inside one more at most (two levels, e.g. `(BIG, $02h(BLINK,:)$02m)`); anything deeper is shown as plain text. (>= V01P7)
 
 ### Codes
 
 Values are read in the background one at a time, so a just-changed setting takes a few seconds to fill in and a value can lag by its interval.
 
-| Code | Value | Updated |
-|---|---|---|
-| H | heart rate (current) | 1 min |
-| S | steps | 1 min |
-| C | calories | 1 min |
-| B | Body Battery | 5 min |
-| T | temperature (weather, °C or °F by watch units) | 5 min |
-| I | temperature of the watch's own sensor (same units; reads high on the wrist, so it differs from `$T`) | 5 min |
-| P | pressure hPa | 5 min |
-| O | SpO2 % | 5 min |
-| R | resting heart rate (today) | 10 min |
-| A | watch battery % | every update |
-| W | weekday MON..SUN (text, not usable in expressions) | every update |
-| a | **AM / PM**: 12 h watch setting -> `AM` (00:00-11:59) or `PM` (12:00-23:59); 24 h setting -> two blanks. Always 2 characters (`$5a` pads to 5, right aligned). Text, so not usable in `{expr}`, GAUGE or GRAPH. Counts as a time code (AOD) | every update |
-| h | hour, 12 or 24 h as the watch is set | every update |
-| k | hour, always 24 h (use this for time-zone math) | every update |
-| m / s | minute / second | every update |
-| Y / M / D | year (4 digits) / month / day | every update |
-| g | GMT hour, always 24 h (UTC + the face's "GMT offset" setting, same time as the GMT row) | every update |
-| n | GMT minute | every update |
-| z | GMT second (same as `$s`, offsets are whole minutes) | every update |
-| u | UNIX time: seconds since 1970-01-01 UTC (10 digits; valid until 2038) | every update |
+| Code | Value | Updated | Version |
+|---|---|---|---|
+| H | heart rate (current) | 1 min | >= V01P0 |
+| S | steps | 1 min | >= V01P0 |
+| C | calories | 1 min | >= V01P0 |
+| B | Body Battery | 5 min | >= V01P0 |
+| T | temperature (weather, °C or °F by watch units) | 5 min | >= V01P0 |
+| I | temperature of the watch's own sensor (same units; reads high on the wrist, so it differs from `$T`) | 5 min | >= V01P0 |
+| P | pressure hPa | 5 min | >= V01P0 |
+| O | SpO2 % | 5 min | >= V01P0 |
+| R | resting heart rate (today) | 10 min | >= V01P0 |
+| A | watch battery % | every update | >= V01P0 |
+| W | weekday MON..SUN (text, not usable in expressions) | every update | >= V01P0 |
+| a | **AM / PM**: 12 h watch setting -> `AM` (00:00-11:59) or `PM` (12:00-23:59); 24 h setting -> two blanks. Always 2 characters (`$5a` pads to 5, right aligned). Text, so not usable in `{expr}`, GAUGE or GRAPH. Counts as a time code (AOD) | every update | >= V01P0 |
+| h | hour, 12 or 24 h as the watch is set | every update | >= V01P0 |
+| k | hour, always 24 h (use this for time-zone math) | every update | >= V01P0 |
+| m / s | minute / second | every update | >= V01P0 |
+| Y / M / D | year (4 digits) / month / day | every update | >= V01P0 |
+| g | GMT hour, always 24 h (UTC + the face's "GMT offset" setting, same time as the GMT row) | every update | >= V01P0 |
+| n | GMT minute | every update | >= V01P0 |
+| z | GMT second (same as `$s`, offsets are whole minutes) | every update | >= V01P0 |
+| u | UNIX time: seconds since 1970-01-01 UTC (10 digits; valid until 2038) | every update | >= V01P5 |
 
 Codes are case sensitive (`$h` hour vs `$H` heart rate, `$M` month vs `$m` minute, `$a` AM/PM vs `$A` battery).
 
@@ -98,7 +108,10 @@ Example: `$02h:$02m $a` -> `12:32 PM` (12 h) or `12:32` followed by 3 blanks (24
 
 ### Expressions `{ }`
 
+Version: **>= V01P0** (comparison and logic operators: **>= V01P7**).
+
 - Integers only: `$X` codes, numbers, `+ - * / %`, parentheses, unary minus. Spaces are allowed.
+- Comparison `== != < <= > >=` and logic `&& || !` (**>= V01P7**) give 1 (true) or 0 (false); a value counts as true when it is 1 or more. Precedence from high to low: unary `-` and `!`; `* / %`; `+ -`; `< <= > >=`; `== !=`; `&&`; `||`. Both sides of `&&` and `||` are always calculated (no short cut), so a missing value or a division by 0 on either side gives `--`. They are mostly used as the condition of IF, e.g. `{$H > 100}`.
 - `/` truncates toward zero. `%` is never negative for a positive divisor, so `($k - 9) % 24` wraps correctly (e.g. 3 - 9 -> 18).
 - Division by 0, a missing value, `$W`, `$a`, or a syntax error -> `--` (dashes filling the width when one is given).
 - Time zones: for the zone set as "GMT offset" simply use `$g` / `$n` / `$z` (handles half-hour zones; no math needed). For a second zone, compute from `$g` (offset relative to the GMT setting) or from `$k` (offset relative to the watch's local time). Use `$k`, not `$h`. Hour in zone UTC+z when the watch is at UTC+9: `$02{($k + z - 9 + 24) % 24}` (the `+ 24` is optional because `%` already wraps). Half-hour zones need minute math, e.g. India (+5:30) from Japan (+9): hour `$02{($k * 60 + $m - 210 + 1440) % 1440 / 60}`, minute `$02{($m + 30) % 60}`.
@@ -106,6 +119,8 @@ Example: `$02h:$02m $a` -> `12:32 PM` (12 h) or `12:32` followed by 3 blanks (24
 - Day-of-month wrap is NOT handled (the date does not change with a time-zone offset); a foreign date therefore cannot be shown.
 
 ### GAUGE
+
+Version: **>= V01P0** (L up to 15: **>= V01P1**, up to 14 before).
 
 `(GAUGE, L, value [, lo, hi])`: value is `$X` or `{expr}`. L = 1..15 characters, each character = 5 columns of bar. Default ranges when lo/hi are omitted:
 
@@ -120,14 +135,18 @@ Example: `$02h:$02m $a` -> `12:32 PM` (12 h) or `12:32` followed by 3 blanks (24
 
 ### GRAPH
 
+Version: **>= V01P0** (L up to 15: **>= V01P1**, up to 14 before).
+
 `(GRAPH, L, $X [, hours])`: only H (heart rate), P (pressure), O (SpO2), B (Body Battery) and I (watch sensor temperature) from the watch's sensor history (`$T` has no graph: there is no weather history). L characters = 5 L columns, 8 levels, scaled to the min..max of the shown range. Default 12 minutes per column (L = 5 -> 5 h, L = 10 -> 10 h); with `hours`, the whole graph covers that many hours (max 48; longer values are cut to 48). Refreshed every 5 min. Only the first 4 GRAPH items over all rows (top row first) read the sensor history; any further GRAPH is shown blank, so do not use more than 4 GRAPH items. Where the sensor records rarely (SpO2: about one sample an hour or less), the columns between samples are filled by a straight line between the neighbouring samples.
 
 ### GAUGE / GRAPH syntax notes
 
 - The keyword is case insensitive; spaces around commas are fine.
-- A `(` that is not a valid GAUGE / GRAPH / WIDE / BIG is shown as a normal `(` character.
+- A `(` that is not a valid GAUGE / GRAPH / WIDE / BIG / TALL / IF / SPACE / BLINK is shown as a normal `(` character.
 
-### WIDE and BIG 
+### WIDE and BIG
+
+Version: **>= V01P0**.
 
 One normal character is 5x7 dots in one cell. `(WIDE, text)` stretches every character to **2 cells wide** (10x7 dots, 1 row high), except `:` which stays 1 cell. `(BIG, text)` stretches every character to **2 cells wide and 2 rows high** (10x14 dots); `:` is 1 cell wide and 2 rows high.
 
@@ -139,13 +158,48 @@ One normal character is 5x7 dots in one cell. `(WIDE, text)` stretches every cha
 - A BIG in Custom9 (the last Custom row) has no free row below (the bottom row is the fixed version label), so it is drawn like WIDE (1 row high). A BIG never touches the row above.
 - AOD: if the BIG itself holds a time code (e.g. `$02h:$02m`), both of its halves are shown in AOD, and the whole row below it (the one holding the lower halves) is shown too, with everything else written in that row.
 
+### TALL
+
+Version: **>= V01P7**.
+
+`(TALL, text)` draws every character **1 cell wide and 2 rows high** (5x14 dots, every dot row of the normal glyph twice). The upper half is drawn in this row, the lower half in the row below at the same columns. It follows the same rules as BIG (see above): the lower half REPLACES what the row below has in those cells, so leave the row below empty or write only outside the TALL's columns; in Custom9 (the last Custom row) it is drawn like normal text; in AOD a TALL that holds a time code is shown with the row below it. Cell width = 1 per character. Example: `(TALL, $02s)`.
+
+### IF
+
+Version: **>= V01P7**.
+
+`(IF, cond, true text [, false text])` shows the true text when the condition is true and the false text otherwise.
+
+- `cond` is a single `$X` or `{expr}`. It is true when its value is 1 or more; 0, a negative value and "no value" are false. Use the comparison and logic operators of the expressions: `{$H > 100}`, `{$k >= 12 && $k < 18}`.
+- The texts can hold plain text, `$X` codes, `{expr}`, SPACE, BLINK and another IF. Without a false text, blanks as long as the true text are shown. A comma inside a text is written `$,` (the false text is everything after the third comma).
+- Only the shown text counts for the row layout, so keep both texts the same length if nothing should move. IF can be used inside WIDE / BIG / TALL.
+
+### SPACE
+
+Version: **>= V01P7**.
+
+`(SPACE, L)` is L blanks. L is a number, a code `$X` or an expression `{expr}`; it is cut to 0..15 (a negative value or no value gives 0). Use it to keep a fixed gap, or inside IF and WIDE / BIG text.
+
+### BLINK
+
+Version: **>= V01P7**.
+
+`(BLINK, text)` shows the text at the start of every second and blanks it from 850 ms after the second starts until the next second (about 150 ms), so it lights exactly on the second and goes out briefly before it. The blank has the same width as the text, so nothing moves. Typical use is the colon of a clock: `$02h(BLINK,:)$02m`, or inside a big time: `(BIG, $02h(BLINK,:)$02m)`. BLINK also works inside WIDE / BIG / TALL / IF.
+
+- It runs only while the screen is on in high power (wrist raised). In the low power mode and in AOD the text stays lit (those modes update once a minute).
+- The blank is timed by the watch: its length can vary a little, and the first blink after raising the wrist can take about a second to start.
+- BLINK makes the watch redraw more often while the screen is on, so it uses a little more battery; use it for one or two items. All BLINK items blink together.
+- The checker blinks it too when **Live clock** is on.
+
 ## Design code (paste a whole design at once)
+
+Version: **>= V01P4** (the **Design code result** setting: **>= V01P6**).
 
 The [Custom row checker](https://developitrjp.github.io/itr_delta_custom_line/custom_checker.html) and the [gallery](https://developitrjp.github.io/itr_delta_custom_line/gallery.html) have a **Copy design code** button. The code holds the nine Custom strings, the nine alignments and the colour (it starts with `ITRD1:`).
 
 1. Press **Copy design code** for your design in the checker, or for a design in the gallery.
 2. In Garmin Connect open the watch face settings and paste the code into the setting **Design code** (below the nine rows). Save.
-3. After the next sync of the watch, Custom1..Custom9, Align1..Align9 and the colour are set from the code, on the watch and in the settings, and the Design code field is empty again. The setting below it, **Design code result**, says `OK`. If it says `ERROR ...` instead, the code was not accepted: the text after ERROR tells why (for example `short @120 tag 3 ...` = the code was cut off; `header (got ...)` = it does not start with `ITRD1:`). Copy the code again, whole, without changing it.
+3. After the next sync of the watch, Custom1..Custom9, Align1..Align9 and the colour are set from the code, on the watch and in the settings, and the Design code field is empty again. The setting below it, **Design code result**, says `OK`. If it says `ERROR ...` instead, the code was not accepted: the text after ERROR tells why (for example `short @120 tag 3 ...` = the code was cut off; `header (got ...)` = it does not start with `ITRD1:`; `too long (N chars, max 1200)` = the Design code field holds more than 1200 characters (a full code is about 640): paste the code alone; `update the watch face (code is ITRD2, needs V01P8 or later)` = the code was made for a newer version than the one on the watch: update the watch face from the store; the watch also shows VERSION UPDATE NEEDED over Row3..6 for 5 seconds the next time the face is shown). Copy the code again, whole, without changing it.
 
 The watch reads the code when ITR DELTA is the watch face that is shown; with another watch face on the wrist the code waits in the field until you switch back. The code is found even if other text (an old `ERROR ...`) is in the field in front of it. After the sync the settings screen may still show the old values until you close and reopen Garmin Connect.
 
@@ -154,6 +208,8 @@ The checker also reads codes: paste a code into the **Design code** box below Cu
 Do not save other changes in Garmin Connect before the sync has finished, or the old values may be sent back. Design codes are made by the checker (the lengths inside must be exact), so an AI assistant should not write them by hand: give the strings to the user as usual.
 
 ## Design presets and My Settings
+
+Version: **>= V01P6**.
 
 Three settings sit right below **Font** in the watch face settings:
 
@@ -185,6 +241,12 @@ Notes: only one set is stored; saving again replaces it. It is kept in the watch
 - Custom8 (13): `STP$|$S`  ->  `STP` + blanks + steps
 - Custom9 (11): `BB$|(GAUGE, 8, $B)`  ->  `BB` + 1 blank + 8-character Body Battery bar
 - Custom9 (11): `(BIG, $3A)`  ->  acts as WIDE: battery % in 3 digits = 6 cells
+- Custom1 (11): `HR $3H (IF, {$H > 100}, HIGH)`  ->  `HR  72` + 5 blanks (HR 72 is not above 100, so IF gives 4 blanks)  [>= V01P7]
+- Custom2 (13): `(IF, {$k >= 12}, PM, AM)`  ->  `PM` (12:32 is 12 or later; same length for both texts)  [>= V01P7]
+- Custom3 (15): `HR(SPACE, 3)$H`  ->  `HR` + 3 blanks + `72`  [>= V01P7]
+- Custom3 (15): `$02h(BLINK,:)$02m`  ->  `12:32` with the colon going blank for the last part of every second  [>= V01P7]
+- Custom4 (15): `(BIG, $02h(BLINK,:)$02m)`  ->  big `12:32` with a blinking colon  [>= V01P7]
+- Custom4 (15): `(TALL, $02s)`  ->  `05` one cell wide, two rows high (upper half here, lower half in Custom5's row)  [>= V01P7]
 
 Default settings of ITR DELTA:
 
@@ -192,7 +254,7 @@ Default settings of ITR DELTA:
 |---|---|---|
 | Custom1 | `($W)$\|$M-$D` | Centre |
 | Custom2 | `CAL $04C (GAUGE, 4, $C, 0, 4000)` | Centre |
-| Custom3 | `GMT$02g (BIG, $02h:$02m)` | Left |
+| Custom3 | `GMT$02g (BIG, $02h(BLINK,:)$02m)` | Left |
 | Custom4 | `   $a` | Left |
 | Custom5 | `(GAUGE, 12, $s, 0, 60)` | Right |
 | Custom6 | `HR  $03H:AP $04P` | Left |

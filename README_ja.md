@@ -8,7 +8,7 @@
 
 - Garmin Connect IQ で入手: [ITR DELTA](https://apps.garmin.com/apps/4bc2191c-0fc0-4380-b7a0-36d3c6907dc3)
 - デザインギャラリー: **[gallery](https://developitrjp.github.io/itr_delta_custom_line/gallery.html)** - チェッカーで作ったデザインの一覧です。気に入ったものをチェッカーで開いて、自分用に変えられます
-- Custom 行の書き方: **[CUSTOM_STRING_ja.md](CUSTOM_STRING_ja.md)**（コード、ゲージ、グラフ、WIDE / BIG、揃え、使用例、初期設定）。英語版: **[CUSTOM_STRING.md](CUSTOM_STRING.md)**
+- Custom 行の書き方: **[CUSTOM_STRING_ja.md](CUSTOM_STRING_ja.md)**（コード、ゲージ、グラフ、WIDE / BIG / TALL、IF / SPACE / BLINK、揃え、使用例、初期設定）。英語版: **[CUSTOM_STRING.md](CUSTOM_STRING.md)**
 
 ## AI に Custom 設定を書いてもらう
 
@@ -37,6 +37,10 @@
 **プリセットと My Settings**: 文字盤の設定には、**Design preset**（ギャラリーから選んだ用意済みデザイン。一覧は変わることがあります）、**Save My Settings**、**Restore My Settings**（プリセットを試す間、自分のデザインを保存しておく）もあります。マニュアルの「デザインプリセットと My Settings」を参照してください。
 
 このリポジトリにあるのはマニュアルだけで、文字盤のソースコードは公開していません。
+
+## フォント
+
+文字盤には 3 種類のドットフォントがあり、Garmin Connect の文字盤の設定の **Font**（または時計本体の Customize メニュー）で選べます: **DELTA FONT**（初期設定。作者の 5x7 オリジナルフォント）、**Classic**（従来の見た目）、**5x7 MT Pixel**。5x7 MT Pixel は MetalTxus さんのフォントで、本人の許可を得て使用しています。ありがとうございます！
 
 ## サポート
 

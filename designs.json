@@ -27,7 +27,8 @@
     "STEP (GAUGE, 8, $S, 0, 10000)",
     "HR $03H__$03R"
    ],
-   "preset": 1
+   "serial_id": 1,
+   "preset_enable": true
   },
   {
    "title": "Message",
@@ -56,7 +57,8 @@
     "",
     ""
    ],
-   "preset": 2
+   "serial_id": 2,
+   "preset_enable": true
   },
   {
    "title": "World time",
@@ -85,7 +87,8 @@
     "$Y-$02M-$02D",
     "$a"
    ],
-   "preset": 3
+   "serial_id": 3,
+   "preset_enable": true
   },
   {
    "title": "Gauges and graphs",
@@ -114,7 +117,8 @@
     "HR $H$|RHR $R",
     "CAL $C"
    ],
-   "preset": 4
+   "serial_id": 4,
+   "preset_enable": true
   },
   {
    "title": "Sizes and alignment",
@@ -128,8 +132,8 @@
     0,
     1,
     2,
-    2,
-    1
+    1,
+    0
    ],
    "discussion": "",
    "customs": [
@@ -140,10 +144,11 @@
     "LEFT",
     "CENTRE",
     "RIGHT",
-    "$|:$02s",
-    ""
+    "(TALL, TALL)",
+    "$|:$02s"
    ],
-   "preset": 0
+   "serial_id": 5,
+   "preset_enable": false
   },
   {
    "title": "Example #01",
@@ -172,7 +177,8 @@
     "STEP $04S(GAUGE, 4, $S, 0, 10000)",
     "BAT(GAUGE, 8, $A)"
    ],
-   "preset": 6
+   "serial_id": 6,
+   "preset_enable": true
   },
   {
    "title": "Example #02",
@@ -201,7 +207,8 @@
     "-------------",
     "T$3T:AP$4P"
    ],
-   "preset": 7
+   "serial_id": 7,
+   "preset_enable": true
   },
   {
    "title": "BarTime",
@@ -230,7 +237,8 @@
     "AP $4P",
     "TEMP $3T"
    ],
-   "preset": 8
+   "serial_id": 8,
+   "preset_enable": true
   },
   {
    "title": "So Simple",
@@ -259,7 +267,8 @@
     "",
     "*(GAUGE, 10, $A, 0, 100)"
    ],
-   "preset": 9
+   "serial_id": 9,
+   "preset_enable": true
   },
   {
    "title": "Example #03",
@@ -288,7 +297,8 @@
     "HR$3H$|RHR$3R",
     "BATTERY$3A%"
    ],
-   "preset": 11
+   "serial_id": 11,
+   "preset_enable": true
   },
   {
    "title": "Default",
@@ -309,7 +319,7 @@
    "customs": [
     "($W)$|$M-$D",
     "CAL $04C (GAUGE, 4, $C, 0, 4000)",
-    "GMT$02g (BIG, $02h:$02m)",
+    "GMT$02g (BIG, $02h(BLINK,:)$02m)",
     "   $a",
     "(GAUGE, 12, $s, 0, 60)",
     "HR  $03H:AP $04P",
@@ -317,7 +327,8 @@
     "STP $04S (GAUGE, 4, $S, 0, 8000)",
     "*(GAUGE, 10, $A, 0, 100)"
    ],
-   "preset": 10
+   "serial_id": 10,
+   "preset_enable": true
   }
  ]
 }
