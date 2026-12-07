@@ -76,8 +76,6 @@
   <div class="right">
     <fieldset class="grp"><legend>Presets</legend>
       <div class="bar">
-        <button id="b_def">Default</button>
-        <button id="b_prev">Previous Default</button>
         <span id="presets" style="display:contents"></span>
         <button id="b_clear">Clear all</button>
       </div>
@@ -93,7 +91,7 @@
     <fieldset class="grp"><legend>Settings (as in Garmin Connect)</legend>
       <div class="bar">
         <label for="colour">Colour</label>
-        <select id="colour"><option value="0">Cyan</option><option value="1">Yellow</option><option value="3">Orange</option><option value="2">Red</option></select>
+        <select id="colour"><option value="0">Cyan</option><option value="1">Yellow</option><option value="3">Orange</option><option value="2">Red</option><option value="4">Lime</option><option value="5">White</option></select>
         <label for="fontsel">Font</label>
         <select id="fontsel"><option value="2">DELTA FONT</option><option value="1">Classic</option><option value="3">MT Pixel</option></select>
       </div>
@@ -113,7 +111,7 @@ const DOT_CHARS = "0123456789ABCDEFGHILMNOPRSTUW:-JKQVXYZ%./+°(),!?='*#<>abcdef
 const DOT_FONT = [[14, 17, 17, 17, 17, 17, 14], [4, 12, 4, 4, 4, 4, 4], [14, 17, 1, 14, 16, 16, 31], [14, 17, 1, 14, 1, 17, 14], [2, 6, 10, 18, 31, 2, 2], [31, 16, 16, 30, 1, 17, 14], [14, 17, 16, 30, 17, 17, 14], [31, 1, 2, 2, 4, 4, 4], [14, 17, 17, 14, 17, 17, 14], [14, 17, 17, 15, 1, 17, 14], [14, 17, 17, 31, 17, 17, 17], [30, 17, 17, 30, 17, 17, 30], [14, 17, 16, 16, 16, 17, 14], [30, 17, 17, 17, 17, 17, 30], [31, 16, 16, 30, 16, 16, 31], [31, 16, 16, 30, 16, 16, 16], [14, 17, 16, 23, 17, 17, 15], [17, 17, 17, 31, 17, 17, 17], [4, 4, 4, 4, 4, 4, 4], [16, 16, 16, 16, 16, 16, 31], [17, 27, 21, 17, 17, 17, 17], [17, 25, 25, 21, 19, 19, 17], [14, 17, 17, 17, 17, 17, 14], [30, 17, 17, 30, 16, 16, 16], [30, 17, 17, 30, 20, 18, 17], [14, 17, 16, 14, 1, 17, 14], [31, 4, 4, 4, 4, 4, 4], [17, 17, 17, 17, 17, 17, 14], [17, 17, 17, 21, 21, 21, 10], [0, 4, 4, 0, 4, 4, 0], [0, 0, 0, 14, 0, 0, 0], [7, 2, 2, 2, 2, 18, 12], [17, 18, 20, 24, 20, 18, 17], [14, 17, 17, 17, 21, 18, 13], [17, 17, 17, 17, 17, 10, 4], [17, 17, 10, 4, 10, 17, 17], [17, 17, 10, 4, 4, 4, 4], [31, 1, 2, 4, 8, 16, 31], [24, 25, 2, 4, 8, 19, 3], [0, 0, 0, 0, 0, 12, 12], [0, 1, 2, 4, 8, 16, 0], [0, 4, 4, 31, 4, 4, 0], [12, 18, 18, 12, 0, 0, 0], [2, 4, 8, 8, 8, 4, 2], [8, 4, 2, 2, 2, 4, 8], [0, 0, 0, 0, 12, 4, 8], [4, 4, 4, 4, 4, 0, 4], [14, 17, 1, 2, 4, 0, 4], [0, 0, 31, 0, 31, 0, 0], [12, 4, 8, 0, 0, 0, 0], [0, 4, 21, 14, 21, 4, 0], [10, 10, 31, 10, 31, 10, 10], [2, 4, 8, 16, 8, 4, 2], [8, 4, 2, 1, 2, 4, 8], [31, 17, 0, 0, 0, 17, 31], [31, 17, 16, 16, 16, 17, 31], [31, 17, 24, 24, 24, 17, 31], [31, 17, 28, 28, 28, 17, 31], [31, 17, 30, 30, 30, 17, 31], [31, 17, 31, 31, 31, 17, 31], [0, 0, 0, 0, 0, 0, 31], [0, 30, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
 const DOT_FONT2 = [[15, 17, 17, 17, 17, 17, 30], [12, 4, 4, 4, 4, 4, 4], [15, 1, 1, 31, 16, 16, 30], [15, 1, 1, 15, 1, 1, 30], [1, 17, 17, 31, 1, 1, 1], [15, 16, 16, 31, 1, 1, 30], [15, 16, 16, 31, 17, 17, 30], [15, 1, 1, 2, 2, 2, 2], [15, 17, 17, 31, 17, 17, 30], [15, 17, 17, 31, 1, 1, 30], [15, 17, 17, 31, 17, 17, 16], [14, 17, 17, 30, 17, 17, 30], [15, 16, 16, 16, 16, 16, 30], [28, 18, 17, 17, 17, 17, 30], [15, 16, 16, 31, 16, 16, 30], [15, 16, 16, 30, 16, 16, 16], [15, 16, 16, 23, 17, 17, 30], [1, 17, 17, 31, 17, 17, 16], [4, 4, 4, 4, 4, 4, 4], [0, 16, 16, 16, 16, 16, 30], [1, 17, 27, 21, 17, 17, 16], [1, 17, 25, 21, 19, 17, 16], [14, 17, 17, 17, 17, 17, 14], [14, 17, 17, 30, 16, 16, 16], [14, 17, 17, 30, 18, 17, 16], [15, 16, 16, 14, 1, 1, 30], [15, 4, 4, 4, 4, 4, 4], [1, 17, 17, 17, 17, 17, 30], [1, 17, 17, 21, 21, 21, 26], [0, 12, 0, 0, 0, 12, 0], [0, 0, 0, 14, 0, 0, 0], [1, 1, 1, 1, 1, 17, 14], [1, 18, 20, 24, 20, 18, 18], [12, 18, 17, 17, 21, 18, 28], [1, 17, 17, 17, 9, 5, 2], [1, 17, 10, 4, 10, 17, 16], [1, 17, 10, 4, 4, 4, 4], [15, 1, 2, 4, 8, 16, 30], [24, 25, 2, 4, 8, 19, 3], [0, 0, 0, 0, 0, 12, 12], [0, 1, 2, 4, 8, 16, 0], [0, 4, 4, 31, 4, 4, 0], [12, 18, 18, 12, 0, 0, 0], [4, 8, 8, 8, 8, 8, 4], [4, 2, 2, 2, 2, 2, 4], [0, 0, 0, 0, 12, 4, 8], [4, 4, 4, 4, 4, 0, 4], [14, 17, 1, 2, 4, 0, 4], [0, 0, 31, 0, 31, 0, 0], [12, 4, 8, 0, 0, 0, 0], [14, 27, 17, 17, 17, 17, 31], [0, 10, 31, 31, 14, 4, 0], [2, 4, 8, 16, 8, 4, 2], [8, 4, 2, 1, 2, 4, 8], [31, 0, 17, 0, 17, 0, 31], [31, 16, 17, 16, 17, 16, 31], [31, 24, 25, 24, 25, 24, 31], [31, 28, 29, 28, 29, 28, 31], [31, 30, 31, 30, 31, 30, 31], [31, 31, 31, 31, 31, 31, 31], [0, 0, 0, 0, 0, 0, 31], [0, 14, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
 const DOT_FONT3 = [[31, 17, 17, 17, 17, 17, 31], [3, 1, 1, 1, 1, 1, 1], [31, 1, 1, 31, 16, 16, 31], [31, 1, 1, 31, 1, 1, 31], [17, 17, 17, 31, 1, 1, 1], [31, 16, 16, 31, 1, 1, 31], [31, 16, 16, 31, 17, 17, 31], [31, 1, 1, 1, 1, 1, 1], [31, 17, 17, 31, 17, 17, 31], [31, 17, 17, 31, 1, 1, 31], [31, 17, 17, 31, 17, 17, 17], [30, 17, 17, 30, 17, 17, 30], [31, 16, 16, 16, 16, 16, 31], [30, 17, 17, 17, 17, 17, 30], [31, 16, 16, 30, 16, 16, 31], [31, 16, 16, 30, 16, 16, 16], [31, 16, 16, 19, 17, 17, 31], [17, 17, 17, 31, 17, 17, 17], [28, 8, 8, 8, 8, 8, 28], [16, 16, 16, 16, 16, 16, 31], [17, 27, 21, 17, 17, 17, 17], [17, 25, 21, 19, 17, 17, 17], [31, 17, 17, 17, 17, 17, 31], [31, 17, 17, 31, 16, 16, 16], [30, 17, 17, 30, 17, 17, 17], [31, 16, 16, 31, 1, 1, 31], [31, 4, 4, 4, 4, 4, 4], [17, 17, 17, 17, 17, 17, 31], [17, 17, 17, 17, 17, 21, 27], [0, 0, 16, 0, 16, 0, 0], [0, 0, 0, 28, 0, 0, 0], [1, 1, 1, 1, 1, 1, 31], [17, 17, 18, 28, 18, 17, 17], [31, 17, 17, 17, 19, 17, 31], [17, 17, 17, 17, 17, 10, 4], [17, 17, 10, 4, 10, 17, 17], [17, 17, 10, 4, 4, 4, 4], [31, 1, 2, 4, 8, 16, 31], [25, 25, 2, 4, 8, 19, 19], [0, 0, 0, 0, 0, 0, 16], [0, 1, 2, 4, 8, 16, 0], [0, 0, 8, 28, 8, 0, 0], [12, 18, 18, 12, 0, 0, 0], [8, 16, 16, 16, 16, 16, 8], [16, 8, 8, 8, 8, 8, 16], [0, 0, 0, 0, 0, 16, 16], [16, 16, 16, 16, 16, 0, 16], [31, 17, 1, 7, 4, 0, 4], [0, 0, 28, 0, 28, 0, 0], [16, 16, 0, 0, 0, 0, 0], [0, 0, 20, 8, 20, 0, 0], [9, 9, 31, 9, 31, 9, 9], [0, 4, 8, 16, 8, 4, 0], [0, 16, 8, 4, 8, 16, 0], [31, 0, 0, 0, 0, 0, 31], [31, 16, 16, 16, 16, 16, 31], [31, 24, 24, 24, 24, 24, 31], [31, 28, 28, 28, 28, 28, 31], [31, 30, 30, 30, 30, 30, 31], [31, 31, 31, 31, 31, 31, 31], [0, 0, 0, 0, 0, 0, 31], [0, 30, 17, 17, 30, 16, 16], [0, 0, 0, 0, 0, 0, 0]];
-const PRESETS = [{"file": "02_message.png", "label": "Message", "key": "o", "customs": ["THIS", "WATCHFACE IS", "EXTREMELY", "CUSTOMIZABLE", "", "ANY DESIGN", "IS POSSIBLE", "", ""], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"file": "03_world_time.png", "label": "World time", "key": "y", "customs": ["WORLD TIME", "LA$|$02{($k + 7) % 24}:$02m", "NY$|$02{($k + 10) % 24}:$02m", "LON$|$02{($k + 15) % 24}:$02m", "(BIG, $02h:$02m)", "", "TOKYO", "$Y-$02M-$02D", "$a"], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"file": "04_data.png", "label": "Gauges and graphs", "key": "c", "customs": ["(WIDE, $02h:$02m)", "BATT (GAUGE, 8, $A)", "STEP (GAUGE, 10, $S, 0, 10000)", "HR(GRAPH, 13, $H)", "AP(GRAPH, 13, $P)", "O2(GRAPH, 13, $O)", "BB(GRAPH, 13, $B)", "HR $H$|RHR $R", "CAL $C"], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"file": "05_sizes_align.png", "label": "Sizes and alignment", "key": "r", "customs": ["NORMAL", "(WIDE, WIDE)", "(BIG, BIG)", "", "LEFT", "CENTRE", "RIGHT", "$|:$02s", ""], "aligns": [1, 1, 1, 1, 0, 1, 2, 2, 1]}];
+const PRESETS = [{"label": "Default", "serial": 10, "colour": 0, "customs": ["($W)$|$M-$D", "CAL $04C (GAUGE, 4, $C, 0, 4000)", "GMT$02g (BIG, $02h(BLINK,:)$02m)", "   $a", "(GAUGE, 12, $s, 0, 60)", "HR  $03H:AP $04P", "(GRAPH, 7, $H):(GRAPH, 7, $P)", "STP $04S (GAUGE, 4, $S, 0, 8000)", "*(GAUGE, 10, $A, 0, 100)"], "aligns": [1, 1, 0, 0, 2, 0, 0, 1, 2]}, {"label": "Example #03", "serial": 11, "colour": 3, "customs": ["AP$4P(GRAPH, 5, $P)", "$2M-$2D $W", "(GAUGE,1,$B,41,50)  $a (BIG, $02h)    (GAUGE,1,$B,91,100)", "(GAUGE,1,$B,31,40)$|(GAUGE,1,$B,81,90)", "(GAUGE,1,$B,21,30)$|(BIG, $02m)$|(GAUGE,1,$B,71,80)", "(GAUGE,1,$B,11,20)          $02s (GAUGE,1,$B,61,70)", "(GAUGE,1,$B,0,10)TA$3T$|TB$3I(GAUGE,1,$B,51,60)", "HR$3H$|RHR$3R", "BATTERY$3A%"], "aligns": [0, 1, 0, 2, 0, 0, 1, 1, 2]}, {"label": "So Simple", "serial": 9, "colour": 0, "customs": ["(WIDE, $Y)", "(WIDE, $M)-(WIDE,$D)", "", "$a (BIG, $02h:$02m)", "$02s", "", "GMT (WIDE,$02g:$02n)", "", "*(GAUGE, 10, $A, 0, 100)"], "aligns": [0, 2, 2, 0, 2, 2, 1, 1, 2]}, {"label": "BarTime", "serial": 8, "colour": 1, "customs": ["$Y-$2M-$2D$W", "", "H  (GAUGE, 12, {$h%12},0,12)$h", "M  (GAUGE, 12, $m,0,60)$m", "S$|(GAUGE, 12, $s,0,60)", "", " HR$3H$|RHR$3R ", "AP $4P", "TEMP $3T"], "aligns": [0, 0, 0, 0, 0, 1, 1, 1, 1]}, {"label": "Example #02", "serial": 7, "colour": 1, "customs": ["(BIG,$02h:$02m)", "$a$|$s", "---------------", ":HR $3H:$|O2 $3O:", ":(GRAPH, 6, $H):$|(GRAPH, 6, $O):", "---------------", "BATT:(GAUGE, 5, $A) $03A%", "-------------", "T$3T:AP$4P"], "aligns": [1, 0, 0, 0, 2, 1, 1, 1, 1]}, {"label": "Example #01", "serial": 6, "colour": 0, "customs": ["$02M-$02D ($W)", "", "UK $02g (BIG, $02h:$02m)", "US $02{($g - 6) % 24}", "$a$|(GAUGE, 12, $s, 0, 60)", "HR  $3H$|O2  $3O", "  (GRAPH, 5, $H)$|  (GRAPH, 5, $O)", "STEP $04S(GAUGE, 4, $S, 0, 10000)", "BAT(GAUGE, 8, $A)"], "aligns": [1, 1, 0, 0, 0, 0, 0, 0, 1]}, {"label": "Gauges and graphs", "serial": 4, "colour": 0, "customs": ["(WIDE, $02h:$02m)", "BATT (GAUGE, 8, $A)", "STEP (GAUGE, 10, $S, 0, 10000)", "HR(GRAPH, 13, $H)", "AP(GRAPH, 13, $P)", "O2(GRAPH, 13, $O)", "BB(GRAPH, 13, $B)", "HR $H$|RHR $R", "CAL $C"], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"label": "World time", "serial": 3, "colour": 1, "customs": ["WORLD TIME", "LA$|$02{($k + 7) % 24}:$02m", "NY$|$02{($k + 10) % 24}:$02m", "LON$|$02{($k + 15) % 24}:$02m", "(BIG, $02h:$02m)", "", "TOKYO", "$Y-$02M-$02D", "$a"], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"label": "Message", "serial": 2, "colour": 3, "customs": ["THIS", "WATCHFACE IS", "EXTREMELY", "CUSTOMIZABLE", "", "ANY DESIGN", "IS POSSIBLE", "", ""], "aligns": [1, 1, 1, 1, 1, 1, 1, 1, 1]}, {"label": "Previous Default", "serial": 1, "colour": 0, "customs": [" $W $02M-$02D ", "GMT $02g:$02n", "$a (BIG, $02h:$02m)", "$02s", "(GAUGE, 12, $s, 0, 60)", "BATT (GAUGE, 10, $A)", "AP(GRAPH, 5, $P) O2(GRAPH, 5, $O)", "STEP (GAUGE, 8, $S, 0, 10000)", "HR $03H__$03R"], "aligns": [1, 1, 0, 2, 2, 1, 1, 1, 1]}];
 const ROWS = [9, 11, 13, 15, 15, 15, 15, 15, 13, 11, 9];
 const NROWS = ROWS.length;
 const CUSTOM_MAX = 64;
@@ -127,10 +125,6 @@ const CUSTOM_VALS = { H: "hr", R: "rhr", S: "steps", C: "cal", B: "bbat", T: "te
 const WD_NAMES = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 const DEFAULTS = ["($W)$|$M-$D", "CAL $04C (GAUGE, 4, $C, 0, 4000)", "GMT$02g (BIG, $02h(BLINK,:)$02m)", "   $a", "(GAUGE, 12, $s, 0, 60)", "HR  $03H:AP $04P", "(GRAPH, 7, $H):(GRAPH, 7, $P)", "STP $04S (GAUGE, 4, $S, 0, 8000)", "*(GAUGE, 10, $A, 0, 100)"];
 const DEFAULT_ALIGN = [1, 1, 0, 0, 2, 0, 0, 1, 2];
-// the default design up to V01P4 (11-26), kept as "Previous Default"
-const PREV_DEFAULTS = [" $W $02M-$02D ", "GMT $02g:$02n", "$a (BIG, $02h:$02m)", "$02s", "(GAUGE, 12, $s, 0, 60)",
-  "BATT (GAUGE, 10, $A)", "AP(GRAPH, 5, $P) O2(GRAPH, 5, $O)", "STEP (GAUGE, 8, $S, 0, 10000)", "HR $03H__$03R"];
-const PREV_DEFAULT_ALIGN = [1, 1, 0, 2, 2, 1, 1, 1, 1];
 
 // ---- parser (mirrors tools/preview_segments.py and ItrDeltaView.mc) ------------------------------------------------
 function stripSp(s) { return s.replace(/^ +| +$/g, ""); }
@@ -516,7 +510,7 @@ function faceBits(customs, aligns, t) {
   return { bits, info, mask };
 }
 
-// ---- design code: "ITRD1:" + records tag(1 char) + length + ":" + value. Tags 1..9 = Custom1..9, A = colour (0..3), L = the 9 alignments (0..2) -------
+// ---- design code: "ITRD1:" + records tag(1 char) + length + ":" + value. Tags 1..9 = Custom1..9, A = colour (0..5), L = the 9 alignments (0..2) -------
 // The watch decodes it (ItrDeltaCfg.applyDesignCode); unknown tags are skipped by older apps, so new records can be added later.
 function designCode(customs, aligns, colour) {
   const rec = (t, v) => t + Array.from(v).length + ":" + v;
@@ -555,7 +549,7 @@ function parseDesignCode(code) {
     if (i + len > b) return { error: "short @" + rs + " tag " + tag + " need " + len + " have " + (b - i) };
     const v = ch.slice(i, i + len).join(""); i += len;
     if (tag >= "1" && tag <= "9") out.customs[+tag - 1] = Array.from(v).slice(0, CUSTOM_MAX).join("");
-    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
+    else if (tag === "A") { if (!/^[0-5]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
     else if (tag === "L") {
       if (len !== 9) return { error: "align (need 9 digits, got " + len + ")" };
       for (let k = 0; k < 9; k++) if (!/^[0-2]$/.test(v[k])) return { error: "align (digit " + (k + 1) + " is " + v[k] + ")" };
@@ -578,7 +572,7 @@ function copyText(txt, done) {
 // ---- layout / drawing (same proportions as the watch face) -------------------------------------------------------------
 const SQ = 0.75, ADV = 5.5, STEP = 8.0, MARGIN = 0.02, SMALL_K = 0.70;
 const OFF = "#24242a", GREYLIT = "#b0b0b8";
-const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00" };
+const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00", 4: "#9cff2e", 5: "#f2f7ff" };
 function kFit() {
   const h = 6 + SQ, mid = (NROWS - 1) / 2;
   let worst = 0;
@@ -697,12 +691,10 @@ function update() {
   try { history.replaceState(null, "", "#" + encodeURIComponent(JSON.stringify([customs, al, val("colour").value, FONT_NO]))); } catch (e) { }
 }
 function setAll(c, a) { inputs.forEach((i, k) => { i.value = c[k] || ""; }); aligns.forEach((s, k) => { s.value = a[k]; }); }
-document.getElementById("b_def").onclick = () => { setAll(DEFAULTS, DEFAULT_ALIGN); val("colour").value = "0"; update(); };
-const PRESET_COLOUR = { c: "0", y: "1", r: "2", o: "3" };
-PRESETS.forEach(pr => {
+PRESETS.forEach(pr => {          // the presets of the watch face (setting Design preset), newest first
   const b = document.createElement("button");
-  b.textContent = pr.label; b.title = "The same settings as the store screenshot " + pr.file;
-  b.onclick = () => { setAll(pr.customs, pr.aligns); val("colour").value = PRESET_COLOUR[pr.key]; update(); };
+  b.textContent = pr.label; b.title = "Preset " + pr.serial + " of the watch face (setting Design preset): the nine rows, the alignments and the colour";
+  b.onclick = () => { setAll(pr.customs, pr.aligns); val("colour").value = String(pr.colour); update(); };
   document.getElementById("presets").appendChild(b);
 });
 document.getElementById("b_share").onclick = () => {
@@ -756,7 +748,6 @@ document.getElementById("b_post").onclick = () => {
   const q = "?category=" + encodeURIComponent(DISC_CATEGORY) + "&title=" + encodeURIComponent("My design") + "&body=" + encodeURIComponent(body);
   window.open(DISC_NEW + q, "_blank", "noopener");
 };
-document.getElementById("b_prev").onclick = () => { setAll(PREV_DEFAULTS, PREV_DEFAULT_ALIGN); val("colour").value = "0"; update(); };
 document.getElementById("b_clear").onclick = () => { setAll([], DEFAULT_ALIGN.map(() => 1)); update(); };
 document.querySelectorAll("input, select").forEach(e => { e.addEventListener("input", update); e.addEventListener("change", update); });
 // Live clock: date, time and Watch UTC+ follow this computer's clock every second (the three fields are locked meanwhile)

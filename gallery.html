@@ -50,10 +50,6 @@ const CUSTOM_VALS = { H: "hr", R: "rhr", S: "steps", C: "cal", B: "bbat", T: "te
 const WD_NAMES = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 const DEFAULTS = ["($W)$|$M-$D", "CAL $04C (GAUGE, 4, $C, 0, 4000)", "GMT$02g (BIG, $02h(BLINK,:)$02m)", "   $a", "(GAUGE, 12, $s, 0, 60)", "HR  $03H:AP $04P", "(GRAPH, 7, $H):(GRAPH, 7, $P)", "STP $04S (GAUGE, 4, $S, 0, 8000)", "*(GAUGE, 10, $A, 0, 100)"];
 const DEFAULT_ALIGN = [1, 1, 0, 0, 2, 0, 0, 1, 2];
-// the default design up to V01P4 (11-26), kept as "Previous Default"
-const PREV_DEFAULTS = [" $W $02M-$02D ", "GMT $02g:$02n", "$a (BIG, $02h:$02m)", "$02s", "(GAUGE, 12, $s, 0, 60)",
-  "BATT (GAUGE, 10, $A)", "AP(GRAPH, 5, $P) O2(GRAPH, 5, $O)", "STEP (GAUGE, 8, $S, 0, 10000)", "HR $03H__$03R"];
-const PREV_DEFAULT_ALIGN = [1, 1, 0, 2, 2, 1, 1, 1, 1];
 
 // ---- parser (mirrors tools/preview_segments.py and ItrDeltaView.mc) ------------------------------------------------
 function stripSp(s) { return s.replace(/^ +| +$/g, ""); }
@@ -439,7 +435,7 @@ function faceBits(customs, aligns, t) {
   return { bits, info, mask };
 }
 
-// ---- design code: "ITRD1:" + records tag(1 char) + length + ":" + value. Tags 1..9 = Custom1..9, A = colour (0..3), L = the 9 alignments (0..2) -------
+// ---- design code: "ITRD1:" + records tag(1 char) + length + ":" + value. Tags 1..9 = Custom1..9, A = colour (0..5), L = the 9 alignments (0..2) -------
 // The watch decodes it (ItrDeltaCfg.applyDesignCode); unknown tags are skipped by older apps, so new records can be added later.
 function designCode(customs, aligns, colour) {
   const rec = (t, v) => t + Array.from(v).length + ":" + v;
@@ -478,7 +474,7 @@ function parseDesignCode(code) {
     if (i + len > b) return { error: "short @" + rs + " tag " + tag + " need " + len + " have " + (b - i) };
     const v = ch.slice(i, i + len).join(""); i += len;
     if (tag >= "1" && tag <= "9") out.customs[+tag - 1] = Array.from(v).slice(0, CUSTOM_MAX).join("");
-    else if (tag === "A") { if (!/^[0-3]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
+    else if (tag === "A") { if (!/^[0-5]$/.test(v)) return { error: "colour (got " + cut(v) + ")" }; out.colour = v; }
     else if (tag === "L") {
       if (len !== 9) return { error: "align (need 9 digits, got " + len + ")" };
       for (let k = 0; k < 9; k++) if (!/^[0-2]$/.test(v[k])) return { error: "align (digit " + (k + 1) + " is " + v[k] + ")" };
@@ -501,7 +497,7 @@ function copyText(txt, done) {
 // ---- layout / drawing (same proportions as the watch face) -------------------------------------------------------------
 const SQ = 0.75, ADV = 5.5, STEP = 8.0, MARGIN = 0.02, SMALL_K = 0.70;
 const OFF = "#24242a", GREYLIT = "#b0b0b8";
-const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00" };
+const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00", 4: "#9cff2e", 5: "#f2f7ff" };
 function kFit() {
   const h = 6 + SQ, mid = (NROWS - 1) / 2;
   let worst = 0;
@@ -559,7 +555,7 @@ function draw(cv, fb, colour, aod) {
 // ---- gallery --------------------------------------------------------------------------------------------------------
 const CHECKER = "custom_checker.html";
 const THUMB = 420;
-const ACCENT_NAMES = ["Cyan", "Yellow", "Red", "Orange"];
+const ACCENT_NAMES = ["Cyan", "Yellow", "Red", "Orange", "Lime", "White"];
 function sampleTime() {          // the same fixed sample as the checker opens with
   const rep = a => { const o = []; for (let k = 0; k < 70; k++) o.push(a[k % a.length]); return o; };
   return {
@@ -578,7 +574,7 @@ function card(d) {
   const customs = (Array.isArray(d.customs) ? d.customs : []).slice(0, 9).map(x => String(x == null ? "" : x));
   while (customs.length < 9) customs.push("");
   const aligns = customs.map((_, k) => { const a = parseInt((d.aligns || [])[k], 10); return a === 0 || a === 2 ? a : 1; });
-  const colour = [0, 1, 2, 3].includes(+d.colour) ? +d.colour : 0;
+  const colour = [0, 1, 2, 3, 4, 5].includes(+d.colour) ? +d.colour : 0;
   const el = document.createElement("div"); el.className = "card";
   const cv = document.createElement("canvas"); cv.width = THUMB; cv.height = THUMB;
   el.appendChild(cv);
