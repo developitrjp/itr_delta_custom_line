@@ -58,7 +58,7 @@
     ""
    ],
    "serial_id": 2,
-   "preset_enable": true
+   "preset_enable": false
   },
   {
    "title": "World time",
@@ -149,6 +149,36 @@
    ],
    "serial_id": 5,
    "preset_enable": false
+  },
+  {
+   "title": "UNIX time",
+   "author": "ITR DELTA",
+   "colour": 4,
+   "aligns": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "discussion": "",
+   "customs": [
+    "",
+    "UNIX TIME",
+    "SINCE 1970",
+    "",
+    "$u",
+    "(GAUGE, 15, $s, 0, 60)",
+    "$Y-$02M-$02D",
+    "$02h:$02m:$02s",
+    ""
+   ],
+   "serial_id": 12,
+   "preset_enable": true
   },
   {
    "title": "Example #01",
