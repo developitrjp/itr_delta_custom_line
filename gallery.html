@@ -497,7 +497,7 @@ function copyText(txt, done) {
 // ---- layout / drawing (same proportions as the watch face) -------------------------------------------------------------
 const SQ = 0.75, ADV = 5.5, STEP = 8.0, MARGIN = 0.02, SMALL_K = 0.70;
 const OFF = "#24242a", GREYLIT = "#b0b0b8";
-const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00", 4: "#9cff2e", 5: "#f2f7ff" };
+const ACCENT = { 0: "#00d0ff", 1: "#ffdd00", 2: "#ff4422", 3: "#ff8c00", 4: "#78ff2e", 5: "#f2f7ff" };
 function kFit() {
   const h = 6 + SQ, mid = (NROWS - 1) / 2;
   let worst = 0;
@@ -572,7 +572,7 @@ function aodRatio(fb, size) {
 // ---- gallery --------------------------------------------------------------------------------------------------------
 const CHECKER = "custom_checker.html";
 const THUMB = 420;
-const ACCENT_NAMES = ["Cyan", "Yellow", "Red", "Orange", "Lime", "White"];
+const ACCENT_NAMES = ["Cyan", "Yellow", "Red", "Orange", "Lime green", "White"];
 function sampleTime() {          // the same fixed sample as the checker opens with
   const rep = a => { const o = []; for (let k = 0; k < 70; k++) o.push(a[k % a.length]); return o; };
   return {
