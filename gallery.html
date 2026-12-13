@@ -550,6 +550,23 @@ function draw(cv, fb, colour, aod) {
   }
 }
 
+// AOD lit pixels: share of the round screen that the always-on display lights (grey outlines of the lit squares of the rows shown in AOD; the same geometry as draw())
+const AOD_LIMIT = 10;      // percent: above this the AMOLED always-on display risks burn-in / is restricted by Garmin
+function aodRatio(fb, size) {
+  const R = size / 2, p = K * R;
+  let area = 0;
+  for (let r = 1; r < NROWS - 1; r++) {
+    const ma = fb.mask[r], bits = fb.bits[r], n = ROWS[r];
+    if (!ma) continue;
+    const qq = SQ * p, lw = Math.max(1, qq * 0.18), ring = qq * qq - Math.max(0, qq - 2 * lw) * Math.max(0, qq - 2 * lw);
+    for (let c = 0; c < n; c++) {
+      if (!ma[c]) continue;
+      for (let row = 0; row < 7; row++) for (let b = 0; b < 5; b++) if ((bits[c][row] & (0x10 >> b)) !== 0) area += ring;
+    }
+  }
+  return 100 * area / (Math.PI * R * R);
+}
+
 
 
 // ---- gallery --------------------------------------------------------------------------------------------------------
