@@ -323,7 +323,7 @@
     "(GAUGE,1,$B,31,40)$|(GAUGE,1,$B,81,90)",
     "(GAUGE,1,$B,21,30)$|(BIG, $02m)$|(GAUGE,1,$B,71,80)",
     "(GAUGE,1,$B,11,20)          $02s (GAUGE,1,$B,61,70)",
-    "(GAUGE,1,$B,0,10)TA$3T$|TB$3I(GAUGE,1,$B,51,60)$h",
+    "(GAUGE,1,$B,0,10)TA$3T   TB$3I(GAUGE,1,$B,51,60)$h",
     "HR$3H$|RHR$3R",
     "BATTERY$3A%"
    ],
